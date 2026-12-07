@@ -25,9 +25,9 @@
 <meta name="theme-color" content="#F7F4EE">
 <link rel="preload" as="font" href="../assets/fonts/outfit-latin-wght.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="../assets/fonts/instrument-sans-latin-wght.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=0312a">
+<link rel="stylesheet" href="site.css?v=0712b">
 </head>
-<body class="has-bar">
+<body class="has-bar has-press">
 
 <div class="bcnbar" id="bcnbar">
   <a class="bcnbar__link" href="barcelona-2028.html">
@@ -68,13 +68,13 @@
     <a class="nav__link" href="owners.html" data-page="owners">Owners</a>
     <a class="nav__link" href="results.html" data-page="results">Results</a>    <a class="nav__link" href="agency.html" data-page="agency">Our agency</a>
     <a class="nav__link" href="contact.html" data-page="contact">Contact</a>
-    <a class="pill pill--main nav__cta-m" href="contact.html?i=owner" data-ask="estimate">
+    <a class="pill pill--main nav__cta-m" href="estimate.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   </nav>
   <div class="nav__right">
-    <a class="pill nav__cta" href="contact.html?i=owner" data-ask="estimate">
+    <a class="pill nav__cta" href="estimate.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
@@ -100,7 +100,7 @@
           
           <p class="bcnproof">Up to <b>94%</b> booked <i aria-hidden="true">·</i> <b>×2.4</b> the Barcelona average in revenue</p>
           <p class="bcnproof__src">Our top homes in Barcelona, October 2025–September 2026, against the city's average listing: AirROI, read on 18 November 2026. Revenue per available night. <a href="results.html#numbers">How we measure it</a></p>
-          <p class="bcn__go"><a class="pill pill--main" href="contact.html?i=owner&amp;f=barcelona&amp;where=Barcelona" data-ask="barcelona" data-where="Barcelona">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line" href="results.html">See our results <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+          <p class="bcn__go"><a class="pill pill--main" href="estimate.html?f=barcelona&amp;where=Barcelona&amp;from=bcn2028-bcnmag">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line" href="results.html">See our results <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
         </div>
         <div class="bcnmag__visual">
           <figure class="bcnmag__city"><img src="../assets/images/w/band-bcn-port-1200.webp" alt="Barcelona and its port, seen from above in the afternoon sun" width="1200" height="750" decoding="async" fetchpriority="high"></figure>
@@ -131,20 +131,37 @@
     </div>
   </section>
 
+  
+  <section class="pressband pressband--top" data-nav="light" aria-label="Press">
+    <div class="wrap">
+      <div class="pressband__in">
+        <p class="press__label smallcaps">Member of Apartur · As recommended by</p>
+        <div class="press__names">
+          <span>National Geographic</span>
+          <span>Lonely Planet</span>
+          <span>El País</span>
+          <span>The Times</span>
+          <span>GQ</span>
+          <span>Le Routard</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sheet plan2028" id="plan" data-nav="light" aria-labelledby="planTitle">
     <div class="wrap section">
       <div class="head" data-reveal>
         <div>
           <p class="eyebrow">Until November 2028</p>
-          <h2 class="display mag" id="planTitle">Three ways to make your home earn more <em>until 2028.</em></h2>
+          <h2 class="display mag" id="planTitle">Make your home earn more <em>until 2028.</em></h2>
         </div>
         <p class="lede">Tell us about your home. Within three days, you get a free estimate of what it could earn until November 2028 — and what it can do after.</p>
       </div>
       <div class="services" data-reveal>
         <div class="services__cards">
-          <a class="service service--terra" href="contact.html?i=owner&amp;f=barcelona&amp;where=Barcelona" data-ask="barcelona" data-where="Barcelona"><span class="smallcaps">Until November 2028</span><b>Full service</b><i>More income, every season. We run everything.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="service service--sun" href="contact.html?i=owner&amp;f=lease&amp;where=Barcelona" data-ask="lease" data-where="Barcelona"><span class="smallcaps">Nothing to manage · selected homes</span><b>Guaranteed rent until November 2028</b><i>We take on your home and pay you a fixed rent, every month.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="service service--sky" href="contact.html?i=owner&amp;f=longstay&amp;where=Barcelona" data-ask="longstay" data-where="Barcelona"><span class="smallcaps">Now, and after 2028</span><b>Stays of a month or more</b><i>Same team, same care. Let's plan it now.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="service service--terra" href="estimate.html?f=barcelona&amp;where=Barcelona&amp;from=bcn2028-plan"><span class="smallcaps">Until November 2028</span><b>Full service</b><i>More income, every season. We run everything.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="service service--sun" href="estimate.html?f=lease&amp;where=Barcelona&amp;from=bcn2028-plan"><span class="smallcaps">Nothing to manage · selected homes</span><b>Guaranteed rent until November 2028</b><i>We take on your home and pay you a fixed rent, every month.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+          
         </div>
         <p class="services__more"><a class="arrow-link" href="owners.html">All our formulas <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="arrow-link" href="results.html">Our results <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="arrow-link" href="agency.html">Our agency <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
       </div>
@@ -153,7 +170,7 @@
         <p class="eyebrow">After 2028</p>
         <p class="after2028__title">When the licences end, <em>your home keeps working.</em></p>
         <p class="after2028__text">Guests who come for a month or more: a winter in the sun, a family summer, a long trip. The same team and the same care — and we can plan it with you now, while your licence still runs.</p>
-        <a class="arrow-link" href="monthly-stays.html">Monthly stays <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="pill pill--main" href="monthly-stays.html">Discover monthly stays <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -234,27 +251,14 @@
     </div>
   </section>
 
-  <section class="sheet bcntime" data-nav="light" aria-labelledby="timeTitle">
+  
+  <section class="sheet bcntime" data-nav="light" aria-label="Maybe you have already worked with us">
     <div class="wrap section">
-      <div class="head" data-reveal>
-        <div>
-          <p class="eyebrow">Since 2006</p>
-          <h2 class="display" id="timeTitle">Twenty years in Barcelona. <em>And after 2028.</em></h2>
-        </div>
-      </div>
-      <ol class="timeline" data-reveal>
-        <li><b>2006</b><h3>Cocoon is born</h3><p>Founded as one of the first holiday-rental agencies, in Barcelona.</p></li>
-        <li><b>2012</b><h3>950 homes</h3><p>Offices in Barcelona, Stockholm and Rome, for a total of 950 homes.</p></li>
-        <li class="timeline__city"><b>2014</b><h3>No new licences</h3><p>Barcelona stops granting tourist-flat licences.</p></li>
-        <li class="timeline__city"><b>2024</b><h3>The 2028 announcement</h3><p>The city announces it will not renew the 10,101 licences.</p></li>
-        <li class="timeline__city"><b>2028</b><h3>November</h3><p>The licences are due to end.</p></li>
-        <li class="timeline__next"><b>After</b><h3>An unknown future</h3><p>Let's start today to earn more!</p></li>
-      </ol>
       
       <div class="already" data-reveal>
         <p class="already__title">Maybe you have <em>already worked with us.</em></p>
         <p class="already__text">In 2012, hundreds of Barcelona's tourist flats were on our marketplace. If yours was one of them, let's talk again.</p>
-        <a class="pill pill--main" href="contact.html?i=owner&amp;f=barcelona&amp;where=Barcelona" data-ask="barcelona" data-where="Barcelona">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="pill pill--main" href="estimate.html?f=barcelona&amp;where=Barcelona&amp;from=bcn2028-bcntime">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -288,7 +292,7 @@
           <details><summary>How long is the commitment?</summary><p>It depends on the formula. We agree it together, in your proposal.</p></details>
         </div>
       </div>
-      <p class="owners__go owners__go--steps" data-reveal><a class="pill pill--main" href="contact.html?i=owner&amp;f=barcelona&amp;where=Barcelona" data-ask="barcelona" data-where="Barcelona">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      <p class="owners__go owners__go--steps" data-reveal><a class="pill pill--main" href="estimate.html?f=barcelona&amp;where=Barcelona&amp;from=bcn2028-sheet">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
     </div>
   </section>
 
@@ -312,8 +316,8 @@
         <p class="eyebrow">Already renting it out?</p>
         <h2 class="display display--sm">Send us your listing. <em>We&rsquo;ll give you our feedback — free.</em></h2>
       </div>
-      <form class="capture" action="contact.html" method="get" data-ask-form="review" data-reveal>
-        <input type="hidden" name="i" value="owner">
+      <form class="capture" action="estimate.html" method="get" data-reveal>
+        <input type="hidden" name="from" value="bcn2028-owners">
         <input type="hidden" name="f" value="review">
         <label><span class="smallcaps">Your listing link or address</span>
           <input type="text" name="listing" placeholder="Your Airbnb or Booking.com link, or your address" autocomplete="off">
@@ -371,7 +375,7 @@
       <div>
         <h4 class="smallcaps">Work with us</h4>
         <ul>
-          <li><a href="contact.html?i=owner" data-ask="estimate">What could my home earn?</a></li>
+          <li><a href="estimate.html?from=foot">What could my home earn?</a></li>
           <li><a href="barcelona-2028.html">Barcelona, until 2028 and after</a></li>
           <li><a href="monthly-stays.html">Monthly stays</a></li>
         </ul>
@@ -393,9 +397,9 @@
   </div>
 </footer>
 
-<script src="site.js?v=0312a" defer></script>
+<script src="site.js?v=0712b" defer></script>
 <script src="consent.js" defer></script>
-<script src="form.js?v=0312a" defer></script>
+<script src="form.js?v=0712b" defer></script>
 <div class="preview-tag" aria-hidden="true">Preview — not public yet</div><style>.preview-tag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;padding:5px 12px;border-radius:999px;background:rgb(15 14 12 / .78);color:#F7F4EE;font:600 11px/1 "Outfit",sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}</style>
 </body>
 </html>

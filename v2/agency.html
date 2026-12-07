@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F4EE">
 <link rel="preload" as="font" href="../assets/fonts/outfit-latin-wght.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="../assets/fonts/instrument-sans-latin-wght.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=0312a">
+<link rel="stylesheet" href="site.css?v=0712b">
 </head>
 <body class="has-bar">
 
@@ -68,13 +68,13 @@
     <a class="nav__link" href="owners.html" data-page="owners">Owners</a>
     <a class="nav__link" href="results.html" data-page="results">Results</a>    <a class="nav__link" href="agency.html" data-page="agency" aria-current="page">Our agency</a>
     <a class="nav__link" href="contact.html" data-page="contact">Contact</a>
-    <a class="pill pill--main nav__cta-m" href="contact.html?i=owner" data-ask="estimate">
+    <a class="pill pill--main nav__cta-m" href="estimate.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   </nav>
   <div class="nav__right">
-    <a class="pill nav__cta" href="contact.html?i=owner" data-ask="estimate">
+    <a class="pill nav__cta" href="estimate.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
@@ -123,7 +123,7 @@
       </div>
       <div class="talkto" id="direct" data-reveal>
         <p class="talkto__title">Talk to us <em>directly.</em></p>
-        <p class="talkto__acts"><a class="pill pill--main" href="contact.html?i=owner" data-ask="estimate">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line pill--direct" data-wa href="https://wa.me/34935005058" target="_blank" rel="noopener"><svg class="pill__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.3 0-7.6 3-7.6 6.9 0 2 .9 3.8 2.4 5.1l-.6 3 3.1-1.6c.9.3 1.8.4 2.7.4 4.3 0 7.6-3 7.6-6.9S14.3 2.5 10 2.5z"/><path d="M7.2 8.2c.4 1.7 1.9 3.3 3.9 3.9l1-1.1 1.6.8"/></svg>WhatsApp</a></p>
+        <p class="talkto__acts"><a class="pill pill--main" href="estimate.html?from=agency-founders">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line pill--direct" data-wa href="https://wa.me/34935005058" target="_blank" rel="noopener"><svg class="pill__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.3 0-7.6 3-7.6 6.9 0 2 .9 3.8 2.4 5.1l-.6 3 3.1-1.6c.9.3 1.8.4 2.7.4 4.3 0 7.6-3 7.6-6.9S14.3 2.5 10 2.5z"/><path d="M7.2 8.2c.4 1.7 1.9 3.3 3.9 3.9l1-1.1 1.6.8"/></svg>WhatsApp</a></p>
       </div>
     </div>
   </section>
@@ -184,7 +184,7 @@
           <p class="recipe__more"><a class="pill pill--line" href="results.html">See our results <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
         </div>
       </div>
-      <p class="agency__cta" data-reveal><a class="pill pill--main" href="contact.html?i=owner" data-ask="estimate">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line" href="owners.html#sauce">The Cocoon method <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      <p class="agency__cta" data-reveal><a class="pill pill--main" href="estimate.html?from=agency-sauce">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line" href="owners.html#sauce">The Cocoon method <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
     </div>
   </section>
 
@@ -202,8 +202,8 @@
         <p class="eyebrow">Already renting it out?</p>
         <h2 class="display display--sm">Send us your listing. <em>We&rsquo;ll give you our feedback — free.</em></h2>
       </div>
-      <form class="capture" action="contact.html" method="get" data-ask-form="review" data-reveal>
-        <input type="hidden" name="i" value="owner">
+      <form class="capture" action="estimate.html" method="get" data-reveal>
+        <input type="hidden" name="from" value="agency-owners">
         <input type="hidden" name="f" value="review">
         <label><span class="smallcaps">Your listing link or address</span>
           <input type="text" name="listing" placeholder="Your Airbnb or Booking.com link, or your address" autocomplete="off">
@@ -249,7 +249,7 @@
       <div>
         <h4 class="smallcaps">Work with us</h4>
         <ul>
-          <li><a href="contact.html?i=owner" data-ask="estimate">What could my home earn?</a></li>
+          <li><a href="estimate.html?from=foot">What could my home earn?</a></li>
           <li><a href="barcelona-2028.html">Barcelona, until 2028 and after</a></li>
           <li><a href="monthly-stays.html">Monthly stays</a></li>
         </ul>
@@ -271,9 +271,9 @@
   </div>
 </footer>
 
-<script src="site.js?v=0312a" defer></script>
+<script src="site.js?v=0712b" defer></script>
 <script src="consent.js" defer></script>
-<script src="form.js?v=0312a" defer></script>
+<script src="form.js?v=0712b" defer></script>
 <div class="preview-tag" aria-hidden="true">Preview — not public yet</div><style>.preview-tag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;padding:5px 12px;border-radius:999px;background:rgb(15 14 12 / .78);color:#F7F4EE;font:600 11px/1 "Outfit",sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}</style>
 </body>
 </html>

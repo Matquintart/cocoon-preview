@@ -35,9 +35,9 @@
 <link rel="preload" as="font" href="../assets/fonts/outfit-latin-wght.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="../assets/fonts/instrument-sans-latin-wght.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="../assets/fonts/instrument-sans-latin-italic-wght.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=0312a">
+<link rel="stylesheet" href="site.css?v=0712b">
 </head>
-<body class="has-bar">
+<body class="has-bar has-press">
 
 <div class="bcnbar" id="bcnbar">
   <a class="bcnbar__link" href="barcelona-2028.html">
@@ -78,13 +78,13 @@
     <a class="nav__link" href="owners.html" data-page="owners">Owners</a>
     <a class="nav__link" href="results.html" data-page="results">Results</a>    <a class="nav__link" href="agency.html" data-page="agency">Our agency</a>
     <a class="nav__link" href="contact.html" data-page="contact">Contact</a>
-    <a class="pill pill--main nav__cta-m" href="contact.html?i=owner" data-ask="estimate">
+    <a class="pill pill--main nav__cta-m" href="estimate.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   </nav>
   <div class="nav__right">
-    <a class="pill nav__cta" href="contact.html?i=owner" data-ask="estimate">
+    <a class="pill nav__cta" href="estimate.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
@@ -105,7 +105,7 @@
         <p class="hero__sub rise d3">We manage them for you — and rank them among the best-rated in their destination.</p>
       </div>
       <div class="hero__acts">
-        <a class="pill pill--main pill--lg rise d4" href="contact.html?i=owner" data-ask="estimate">
+        <a class="pill pill--main pill--lg rise d4" href="estimate.html?from=home-hero">
           What could my home earn?
           <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
@@ -149,11 +149,28 @@
   </section>
 
   
+  <section class="pressband pressband--top" data-nav="light" aria-label="Press">
+    <div class="wrap">
+      <div class="pressband__in">
+        <p class="press__label smallcaps">Member of Apartur · As recommended by</p>
+        <div class="press__names">
+          <span>National Geographic</span>
+          <span>Lonely Planet</span>
+          <span>El País</span>
+          <span>The Times</span>
+          <span>GQ</span>
+          <span>Le Routard</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
   <section class="quickreview" data-nav="light" aria-label="Free listing review">
     <div class="wrap quickreview__in" data-reveal>
       <p class="quickreview__title">Already renting it out? <em>Send us your listing.</em><span>We&rsquo;ll give you our feedback — free.</span></p>
-      <form class="capture capture--inline" action="contact.html" method="get" data-ask-form="review">
-        <input type="hidden" name="i" value="owner">
+      <form class="capture capture--inline" action="estimate.html" method="get">
+        <input type="hidden" name="from" value="home-quickreview">
         <input type="hidden" name="f" value="review">
         <label><span class="smallcaps">Your listing link or address</span>
           <input type="text" name="listing" placeholder="Your listing link, or your address" autocomplete="off">
@@ -174,7 +191,7 @@
         </div>
         <div class="outperform__body" data-reveal>
           <p class="outperform__text">We use market intelligence to set our prices — and people to create the experience. By putting people at the centre, every guest gets a five-star experience: welcomed in person, answered in their own language, in a home prepared against a checklist of 100+ points. We optimise how each home looks — styling, photos, listing. Better experiences bring better reviews, better reviews a higher ranking — and a higher ranking, more value per booking.</p>
-          <p class="outperform__cta"><a class="pill pill--main" href="contact.html?i=owner" data-ask="estimate">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line" href="owners.html#sauce">The Cocoon method <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+          <p class="outperform__cta"><a class="pill pill--main" href="estimate.html?from=home-outperform">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line" href="owners.html#sauce">The Cocoon method <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
         </div>
       </div>
       
@@ -216,83 +233,13 @@
     </figure>
   </section>
 
-  <section class="artband" data-nav="terra" aria-label="Our conviction">
-    <div class="wrap section">
-      <p class="artband__line" data-reveal>A great stay starts <em>with a great host.</em></p>
-    </div>
-  </section>
-
-  <section class="owners stage" id="owners" data-stage data-nav="light" aria-labelledby="ownersTitle">
-    <div class="stage__pin">
-      <div class="stage__photos" aria-hidden="true">
-        <figure class="sp" data-d="-.417" data-l=".667" data-r="-3" data-rest style="--x:-11vw;--w:30vw;--ry:5%;--r:-3"><img src="../assets/images/w/stage-01-1040.webp" alt="" width="1040" height="693" loading="lazy" decoding="async"></figure>
-        <figure class="sp" data-d="-.467" data-l=".667" data-r="3" data-rest style="--x:81vw;--w:30vw;--ry:55%;--r:3"><img src="../assets/images/w/stage-02-1040.webp" alt="" width="1040" height="693" loading="lazy" decoding="async"></figure>
-        <figure class="sp" data-d="-.15" data-l=".833" data-r="2" style="--x:-1vw;--w:17vw"><img src="../assets/images/w/stage-05-720.webp" alt="" width="720" height="900" loading="lazy" decoding="async"></figure>
-        <figure class="sp" data-d="-.283" data-l=".967" data-r="-4" style="--x:82vw;--w:14vw"><img src="../assets/images/w/stage-10-480.webp" alt="" width="480" height="600" loading="lazy" decoding="async"></figure>
-        <figure class="sp" data-d=".133" data-l=".833" data-r="-2" style="--x:81vw;--w:17vw"><img src="../assets/images/w/stage-06-720.webp" alt="" width="720" height="900" loading="lazy" decoding="async"></figure>
-        <figure class="sp" data-d=".167" data-l=".667" data-r="3" data-rest style="--x:-11vw;--w:30vw;--ry:58%;--r:3"><img src="../assets/images/w/stage-03-1040.webp" alt="" width="1040" height="693" loading="lazy" decoding="async"></figure>
-        <figure class="sp" data-d=".40" data-l=".667" data-r="-3" data-rest style="--x:81vw;--w:30vw;--ry:8%;--r:-3"><img src="../assets/images/w/stage-04-1040.webp" alt="" width="1040" height="693" loading="lazy" decoding="async"></figure>
-        <figure class="sp" data-d=".50" data-l=".933" data-r="4" style="--x:5vw;--w:14vw"><img src="../assets/images/w/stage-11-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></figure>
-        <figure class="sp" data-d=".667" data-l=".833" data-r="3" style="--x:82vw;--w:14vw"><img src="../assets/images/w/stage-12-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></figure>
-        <figure class="sp" data-d=".70" data-l=".767" data-r="-2" style="--x:-1vw;--w:20vw"><img src="../assets/images/w/stage-07-720.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></figure>
-      </div>
-      <div class="wrap stage__in">
-        <div class="head--center">
-          <p class="eyebrow">Owners</p>
-          <h2 class="display" id="ownersTitle">Get the most <em>out of your home.</em></h2>
-          <p class="lede">Invested where it counts, every euro comes back many times over. Wherever your home is, choose your formula and benefit from the Cocoon know-how to get more from your property.</p>
-        </div>
-        <div class="formats">
-        <a class="format format--link" data-rise="-.82" href="owners.html#full">
-          <svg class="format__art" viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-32 36 36)"><circle cx="20" cy="36" r="13"/><circle cx="15.5" cy="36" r="3.4"/><path d="M33 36h33M53 36v9.5M61 36v7"/></g></svg>
-          <p class="format__n">01</p>
-          <h3>Full service</h3>
-          <p class="format__tag">Commission + fixed management fee</p>
-          <p>After a visit, we agree on the investments that will take your home to its full value. Then we run everything.</p>
-          <p class="format__who">For you if you want nothing to manage.</p>
-          <span class="pill pill--line format__go">Details <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span>
-        </a>
-        <a class="format format--link" data-rise="-.7" href="owners.html#distribution">
-          <svg class="format__art" viewBox="0 0 72 72" aria-hidden="true"><rect x="5" y="12" width="62" height="46" rx="3"/><path d="M5 23h62"/><path d="M11 17.5h.01M16 17.5h.01M21 17.5h.01"/><rect x="12" y="30" width="20" height="14" rx="1.5"/><path d="M12 50h20"/><path d="M39 50l7.5-9 6 4.5L61 34"/><path d="M55 34h6v6"/></svg>
-          <p class="format__n">02</p>
-          <h3>Distribution only</h3>
-          <p class="format__tag">Commission based</p>
-          <p>We run the online side; you keep the keys.</p>
-          <p class="format__who">For you if you already have someone on site.</p>
-          <span class="pill pill--line format__go">Details <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span>
-        </a>
-        <a class="format format--link" data-rise="-.58" href="owners.html#lease">
-          <svg class="format__art" viewBox="0 0 72 72" aria-hidden="true"><path d="M16 7h28l13 13v45H16z"/><path d="M44 7v13h13"/><path d="M25 31h23M25 39h23M25 47h13"/><path d="M25 57c2.5-5.5 4.6-5.5 5.6-.4s3.2 4.2 4.8-.8 4-3.2 4.8-.2 3.2 1.4 6.8-2"/></svg>
-          <p class="format__n">03</p>
-          <h3>Fixed-rent lease</h3>
-          <p class="format__tag">Fixed monthly rent</p>
-          <p>We invest in your home and pay you a fixed rent every month.</p>
-          <p class="format__who">For selected homes in high-yield destinations.</p>
-          <span class="pill pill--line format__go">Details <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span>
-        </a>
-        
-        <a class="format format--link" data-rise="-.46" href="monthly-stays.html">
-          <svg class="format__art" viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="13" width="56" height="50" rx="3"/><path d="M8 26h56M22 7v12M50 7v12"/><path d="M17 35h6M29 35h6M41 35h6M53 35h2M17 45h6M29 45h6M41 45h6M17 55h6M29 55h6"/><path d="M39 52l5 5 11-12"/></svg>
-          <p class="format__n">04</p>
-          <h3>Monthly stays</h3>
-          <p class="format__tag">Commission based</p>
-          <p>Guests who come for a month or more. Same team, same care.</p>
-          <p class="format__who">For Barcelona homes, today and after 2028.</p>
-          <span class="pill pill--line format__go">Details <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span>
-        </a>
-        </div>
-        <p class="owners__go"><a class="pill pill--line" href="owners.html">Find your formula <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
-      </div>
-    </div>
-  </section>
-
   <section class="voices" id="voices" data-tint data-nav="light" aria-labelledby="voicesTitle">
     <div class="wrap section">
       <div class="voices__owner" data-reveal>
         <p class="eyebrow" id="voicesTitle">What owners say</p>
         <blockquote class="voices__quote">“It now earns more than before — and we have nothing to deal with.”</blockquote>
         <div class="voices__who">
-          <p><b>Rosario</b><span class="smallcaps">Owner in Barcelona · Full service</span></p>
+          <p><b>Rosario</b><span class="smallcaps">Owner · Full service</span></p>
           <a class="pill pill--line" href="results.html">See our results <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -325,7 +272,7 @@
         <p class="eyebrow">Barcelona owners</p>
         <h2 class="display display--sm" id="bcnTitle">If our licences end in November&nbsp;2028, <em>let's make every season count.</em></h2>
         <p class="lede">What your home earns until then, and what it becomes after.</p>
-        <p class="bcnhome__go"><a class="pill pill--line" href="barcelona-2028.html">Barcelona 2028 <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--main" href="contact.html?i=owner&amp;f=barcelona&amp;where=Barcelona" data-ask="barcelona" data-where="Barcelona">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+        <p class="bcnhome__go"><a class="pill pill--line" href="barcelona-2028.html">Barcelona 2028 <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--main" href="estimate.html?f=barcelona&amp;where=Barcelona&amp;from=home-barcelona-2028">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
       </div>
     </div>
   </section>
@@ -336,8 +283,8 @@
         <p class="eyebrow">Already renting it out?</p>
         <h2 class="display display--sm">Send us your listing. <em>We&rsquo;ll give you our feedback — free.</em></h2>
       </div>
-      <form class="capture" action="contact.html" method="get" data-ask-form="review" data-reveal>
-        <input type="hidden" name="i" value="owner">
+      <form class="capture" action="estimate.html" method="get" data-reveal>
+        <input type="hidden" name="from" value="home-review">
         <input type="hidden" name="f" value="review">
         <label><span class="smallcaps">Your listing link or address</span>
           <input type="text" name="listing" placeholder="Your Airbnb or Booking.com link, or your address" autocomplete="off">
@@ -388,7 +335,7 @@
       <div>
         <h4 class="smallcaps">Work with us</h4>
         <ul>
-          <li><a href="contact.html?i=owner" data-ask="estimate">What could my home earn?</a></li>
+          <li><a href="estimate.html?from=foot">What could my home earn?</a></li>
           <li><a href="barcelona-2028.html">Barcelona, until 2028 and after</a></li>
           <li><a href="monthly-stays.html">Monthly stays</a></li>
         </ul>
@@ -515,9 +462,9 @@ if ('IntersectionObserver' in window) {
 document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(timer); else play(); });
 show(0); play();
 </script>
-<script src="site.js?v=0312a" defer></script>
+<script src="site.js?v=0712b" defer></script>
 <script src="consent.js" defer></script>
-<script src="form.js?v=0312a" defer></script>
+<script src="form.js?v=0712b" defer></script>
 <div class="preview-tag" aria-hidden="true">Preview — not public yet</div><style>.preview-tag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;padding:5px 12px;border-radius:999px;background:rgb(15 14 12 / .78);color:#F7F4EE;font:600 11px/1 "Outfit",sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}</style>
 </body>
 </html>

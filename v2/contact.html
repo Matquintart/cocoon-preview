@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F4EE">
 <link rel="preload" as="font" href="../assets/fonts/outfit-latin-wght.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="../assets/fonts/instrument-sans-latin-wght.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=0312a">
+<link rel="stylesheet" href="site.css?v=0712b">
 </head>
 <body class="has-bar">
 
@@ -68,13 +68,13 @@
     <a class="nav__link" href="owners.html" data-page="owners">Owners</a>
     <a class="nav__link" href="results.html" data-page="results">Results</a>    <a class="nav__link" href="agency.html" data-page="agency">Our agency</a>
     <a class="nav__link" href="contact.html" data-page="contact" aria-current="page">Contact</a>
-    <a class="pill pill--main nav__cta-m" href="contact.html?i=owner" data-ask="estimate">
+    <a class="pill pill--main nav__cta-m" href="estimate.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   </nav>
   <div class="nav__right">
-    <a class="pill nav__cta" href="contact.html?i=owner" data-ask="estimate">
+    <a class="pill nav__cta" href="estimate.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
@@ -154,7 +154,7 @@
     </div>
   </section>
 
-  <section class="sheet contactk__info" data-nav="light" aria-label="The agency">
+  <section class="sheet contactk__info" id="direct" data-nav="light" aria-label="The agency">
     <div class="wrap contactk__infoin" data-reveal>
       <div><p class="smallcaps">The agency</p><p><b>Cocoon Holidays SL</b><br>Pg. Madoz 6, 1-1<br>08002 Barcelona, Spain</p></div>
       <div><p class="smallcaps">Phone</p><p><a href="tel:+34935005058">+34 93 500 50 58</a></p></div>
@@ -165,7 +165,7 @@
   </section>
 </main>
 
-<aside class="wacard" id="wacard" aria-label="WhatsApp" data-mini hidden>
+<aside class="wacard" id="wacard" aria-label="WhatsApp" data-hide-at="#direct" data-delay="1000" hidden>
   <button class="wacard__x" type="button" aria-label="Minimise"><span aria-hidden="true">×</span></button>
   <img class="wacard__face" src="../assets/images/w/team-sabrina-760.webp" alt="Sabrina Bedin, managing partner at Cocoon" width="760" height="950" loading="lazy" decoding="async">
   <p class="wacard__kicker smallcaps">Prefer to chat?</p>
@@ -212,7 +212,7 @@
       <div>
         <h4 class="smallcaps">Work with us</h4>
         <ul>
-          <li><a href="contact.html?i=owner" data-ask="estimate">What could my home earn?</a></li>
+          <li><a href="estimate.html?from=foot">What could my home earn?</a></li>
           <li><a href="barcelona-2028.html">Barcelona, until 2028 and after</a></li>
           <li><a href="monthly-stays.html">Monthly stays</a></li>
         </ul>
@@ -274,9 +274,9 @@
   if (lines.length) message.value = lines.join('\n') + '\n\n';
 })();
 </script>
-<script src="site.js?v=0312a" defer></script>
+<script src="site.js?v=0712b" defer></script>
 <script src="consent.js" defer></script>
-<script src="form.js?v=0312a" defer></script>
+<script src="form.js?v=0712b" defer></script>
 <div class="preview-tag" aria-hidden="true">Preview — not public yet</div><style>.preview-tag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;padding:5px 12px;border-radius:999px;background:rgb(15 14 12 / .78);color:#F7F4EE;font:600 11px/1 "Outfit",sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}</style>
 </body>
 </html>

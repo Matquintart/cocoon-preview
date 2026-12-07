@@ -280,7 +280,8 @@
     var waFold = function () { waMin = true; waShow(); };
     wa.hidden = false;
     if (waMini) waMini.hidden = false;
-    setTimeout(function () { waReady = true; waShow(); }, calm.matches ? 0 : 4000);
+    //    07/12 (Mathieu) : sur Contact, elle s ouvre presque tout de suite (data-delay, en ms)
+    setTimeout(function () { waReady = true; waShow(); }, calm.matches ? 0 : +(wa.dataset.delay || 4000));
     //    la home : la carte attend que le hero (et son bouton pause) soit passe
     if (waAfter && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {

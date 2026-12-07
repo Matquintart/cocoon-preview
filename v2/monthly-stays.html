@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F4EE">
 <link rel="preload" as="font" href="../assets/fonts/outfit-latin-wght.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="../assets/fonts/instrument-sans-latin-wght.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=0312a">
+<link rel="stylesheet" href="site.css?v=0712b">
 </head>
 <body class="has-bar">
 
@@ -68,13 +68,13 @@
     <a class="nav__link" href="owners.html" data-page="owners">Owners</a>
     <a class="nav__link" href="results.html" data-page="results">Results</a>    <a class="nav__link" href="agency.html" data-page="agency">Our agency</a>
     <a class="nav__link" href="contact.html" data-page="contact">Contact</a>
-    <a class="pill pill--main nav__cta-m" href="contact.html?i=owner" data-ask="estimate">
+    <a class="pill pill--main nav__cta-m" href="estimate.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   </nav>
   <div class="nav__right">
-    <a class="pill nav__cta" href="contact.html?i=owner" data-ask="estimate">
+    <a class="pill nav__cta" href="estimate.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
@@ -92,7 +92,7 @@
           <p class="eyebrow">Monthly stays · Barcelona</p>
           <h1 class="display mag">A month in Barcelona. <em>Hosted like a holiday.</em></h1>
           <p class="lede">Some guests come for longer: a winter in the sun, a family summer, a long trip. We find them, welcome them in person and look after your home between stays — the same team and the same care as every holiday we host.</p>
-          <p class="lead__acts"><a class="pill pill--main pill--lg" href="contact.html?i=owner&amp;f=longstay&amp;where=Barcelona" data-ask="longstay" data-where="Barcelona">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+          <p class="lead__acts"><a class="pill pill--main pill--lg" href="estimate.html?f=longstay&amp;where=Barcelona&amp;from=monthly-sheet">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
           <p class="lead__promise">Free, prepared by our team. We reply within one working day; your estimate within three.</p>
         </div>
         <figure class="lead__img">
@@ -155,7 +155,7 @@
           <details><summary>What does it cost?</summary><p>Our estimate is free. Your proposal shows our fee in full, as a commission on bookings. Compare what you keep, not the commission: your proposal shows both, next to what your home earns today.</p></details>
         </div>
       </div>
-      <p class="owners__go owners__go--steps" data-reveal><a class="pill pill--main" href="contact.html?i=owner&amp;f=longstay&amp;where=Barcelona" data-ask="longstay" data-where="Barcelona">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line" href="barcelona-2028.html">Barcelona, until 2028 <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      <p class="owners__go owners__go--steps" data-reveal><a class="pill pill--main" href="estimate.html?f=longstay&amp;where=Barcelona&amp;from=monthly-sheet">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line" href="barcelona-2028.html">Barcelona, until 2028 <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
     </div>
   </section>
 
@@ -171,8 +171,8 @@
         <p class="eyebrow">Already renting it out?</p>
         <h2 class="display display--sm">Send us your listing. <em>We&rsquo;ll give you our feedback — free.</em></h2>
       </div>
-      <form class="capture" action="contact.html" method="get" data-ask-form="review" data-reveal>
-        <input type="hidden" name="i" value="owner">
+      <form class="capture" action="estimate.html" method="get" data-reveal>
+        <input type="hidden" name="from" value="monthly-owners">
         <input type="hidden" name="f" value="review">
         <label><span class="smallcaps">Your listing link or address</span>
           <input type="text" name="listing" placeholder="Your Airbnb or Booking.com link, or your address" autocomplete="off">
@@ -218,7 +218,7 @@
       <div>
         <h4 class="smallcaps">Work with us</h4>
         <ul>
-          <li><a href="contact.html?i=owner" data-ask="estimate">What could my home earn?</a></li>
+          <li><a href="estimate.html?from=foot">What could my home earn?</a></li>
           <li><a href="barcelona-2028.html">Barcelona, until 2028 and after</a></li>
           <li><a href="monthly-stays.html">Monthly stays</a></li>
         </ul>
@@ -240,9 +240,9 @@
   </div>
 </footer>
 
-<script src="site.js?v=0312a" defer></script>
+<script src="site.js?v=0712b" defer></script>
 <script src="consent.js" defer></script>
-<script src="form.js?v=0312a" defer></script>
+<script src="form.js?v=0712b" defer></script>
 <div class="preview-tag" aria-hidden="true">Preview — not public yet</div><style>.preview-tag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;padding:5px 12px;border-radius:999px;background:rgb(15 14 12 / .78);color:#F7F4EE;font:600 11px/1 "Outfit",sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}</style>
 </body>
 </html>

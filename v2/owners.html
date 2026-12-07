@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F4EE">
 <link rel="preload" as="font" href="../assets/fonts/outfit-latin-wght.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="../assets/fonts/instrument-sans-latin-wght.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=0312a">
+<link rel="stylesheet" href="site.css?v=0712b">
 </head>
 <body class="has-bar">
 
@@ -68,13 +68,13 @@
     <a class="nav__link" href="owners.html" data-page="owners" aria-current="page">Owners</a>
     <a class="nav__link" href="results.html" data-page="results">Results</a>    <a class="nav__link" href="agency.html" data-page="agency">Our agency</a>
     <a class="nav__link" href="contact.html" data-page="contact">Contact</a>
-    <a class="pill pill--main nav__cta-m" href="contact.html?i=owner" data-ask="estimate">
+    <a class="pill pill--main nav__cta-m" href="estimate.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   </nav>
   <div class="nav__right">
-    <a class="pill nav__cta" href="contact.html?i=owner" data-ask="estimate">
+    <a class="pill nav__cta" href="estimate.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
@@ -92,10 +92,10 @@
           <p class="eyebrow">Owners</p>
           <h1 class="display mag">Hand us the keys.<br><em>We do the rest.</em></h1>
           <p class="lede">Since 2006, we have done one thing: holiday homes. Our top homes in Barcelona are booked up to 94% of the year and rank among the best-rated in the city. Four ways to work together — full management, the online side only, a fixed rent, or stays of a month or more.</p>
-          <p class="lead__acts"><a class="pill pill--main" href="contact.html?i=owner" data-ask="estimate">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line" href="#sauce">The Cocoon method <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+          <p class="lead__acts"><a class="pill pill--main" href="estimate.html?from=owners-sheet">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line" href="#sauce">The Cocoon method <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
           <div class="lead__voices" aria-label="What owners say">
-            <figure><blockquote>It now earns more than before — and we have nothing to deal with.</blockquote><figcaption class="smallcaps"><b>Rosario</b>Owner in Barcelona · Full service</figcaption></figure>
-            <figure><blockquote>Cocoon redecorated our apartment and manages every booking with real precision.</blockquote><figcaption class="smallcaps"><b>Ramon</b>Owner in Barcelona · Full service</figcaption></figure>
+            <figure><blockquote>It now earns more than before — and we have nothing to deal with.</blockquote><figcaption class="smallcaps"><b>Rosario</b>Owner · Full service</figcaption></figure>
+            <figure><blockquote>Cocoon redecorated our apartment and manages every booking with real precision.</blockquote><figcaption class="smallcaps"><b>Ramon</b>Owner · Full service</figcaption></figure>
           </div>
         </div>
         <figure class="lead__img">
@@ -105,19 +105,72 @@
     </div>
   </section>
 
-  <section class="owners" data-nav="light" aria-labelledby="formulasTitle">
-    <div class="wrap section">
-      <div class="head--center" data-reveal>
-        <p class="eyebrow">Four formulas</p>
-        
-        <h2 class="display display--sm" id="formulasTitle">You earn, <em>we earn.</em></h2>
+  
+  <section class="owners stage" id="formulas" data-stage data-nav="light" aria-labelledby="formulasTitle">
+    <div class="stage__pin">
+      <div class="stage__photos" aria-hidden="true">
+        <figure class="sp" data-d="-.417" data-l=".667" data-r="-3" data-rest style="--x:-11vw;--w:30vw;--ry:5%;--r:-3"><img src="../assets/images/w/stage-01-1040.webp" alt="" width="1040" height="693" loading="lazy" decoding="async"></figure>
+        <figure class="sp" data-d="-.467" data-l=".667" data-r="3" data-rest style="--x:81vw;--w:30vw;--ry:55%;--r:3"><img src="../assets/images/w/stage-02-1040.webp" alt="" width="1040" height="693" loading="lazy" decoding="async"></figure>
+        <figure class="sp" data-d="-.15" data-l=".833" data-r="2" style="--x:-1vw;--w:17vw"><img src="../assets/images/w/stage-05-720.webp" alt="" width="720" height="900" loading="lazy" decoding="async"></figure>
+        <figure class="sp" data-d="-.283" data-l=".967" data-r="-4" style="--x:82vw;--w:14vw"><img src="../assets/images/w/stage-10-480.webp" alt="" width="480" height="600" loading="lazy" decoding="async"></figure>
+        <figure class="sp" data-d=".133" data-l=".833" data-r="-2" style="--x:81vw;--w:17vw"><img src="../assets/images/w/stage-06-720.webp" alt="" width="720" height="900" loading="lazy" decoding="async"></figure>
+        <figure class="sp" data-d=".167" data-l=".667" data-r="3" data-rest style="--x:-11vw;--w:30vw;--ry:58%;--r:3"><img src="../assets/images/w/stage-03-1040.webp" alt="" width="1040" height="693" loading="lazy" decoding="async"></figure>
+        <figure class="sp" data-d=".40" data-l=".667" data-r="-3" data-rest style="--x:81vw;--w:30vw;--ry:8%;--r:-3"><img src="../assets/images/w/stage-04-1040.webp" alt="" width="1040" height="693" loading="lazy" decoding="async"></figure>
+        <figure class="sp" data-d=".50" data-l=".933" data-r="4" style="--x:5vw;--w:14vw"><img src="../assets/images/w/stage-11-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></figure>
+        <figure class="sp" data-d=".667" data-l=".833" data-r="3" style="--x:82vw;--w:14vw"><img src="../assets/images/w/stage-12-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></figure>
+        <figure class="sp" data-d=".70" data-l=".767" data-r="-2" style="--x:-1vw;--w:20vw"><img src="../assets/images/w/stage-07-720.webp" alt="" width="720" height="540" loading="lazy" decoding="async"></figure>
       </div>
-      <svg class="arrows3" viewBox="0 0 1200 120" aria-hidden="true">
-        <g><path d="M560 8 C 470 20, 250 30, 150 98"/><path d="M167.8 95.4 L150 98 L159.0 82.4"/></g>
-        <g><path d="M585 8 C 575 40, 470 60, 450 98"/><path d="M464.5 87.3 L450 98 L450.6 80.0"/></g>
-        <g><path d="M615 8 C 625 40, 730 60, 750 98"/><path d="M749.4 80.0 L750 98 L735.5 87.3"/></g>
-        <g><path d="M640 8 C 730 20, 950 30, 1050 98"/><path d="M1041.0 82.4 L1050 98 L1032.2 95.4"/></g>
-      </svg>
+      <div class="wrap stage__in">
+        <div class="head--center">
+          <p class="eyebrow">Four formulas</p>
+          <h2 class="display" id="formulasTitle">You earn, <em>we earn.</em></h2>
+          <p class="lede">Invested where it counts, every euro comes back many times over. Wherever your home is, choose your formula and benefit from the Cocoon know-how to get more from your property.</p>
+        </div>
+        <div class="formats">
+        <a class="format format--link" data-rise="-.82" href="#full">
+          <svg class="format__art" viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-32 36 36)"><circle cx="20" cy="36" r="13"/><circle cx="15.5" cy="36" r="3.4"/><path d="M33 36h33M53 36v9.5M61 36v7"/></g></svg>
+          <p class="format__n">01</p>
+          <h3>Full service</h3>
+          <p class="format__tag">Commission + fixed management fee</p>
+          <p>After a visit, we agree on the investments that will take your home to its full value. Then we run everything.</p>
+          <p class="format__who">For you if you want nothing to manage.</p>
+          <span class="pill pill--line format__go">Details <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="format format--link" data-rise="-.7" href="#distribution">
+          <svg class="format__art" viewBox="0 0 72 72" aria-hidden="true"><rect x="5" y="12" width="62" height="46" rx="3"/><path d="M5 23h62"/><path d="M11 17.5h.01M16 17.5h.01M21 17.5h.01"/><rect x="12" y="30" width="20" height="14" rx="1.5"/><path d="M12 50h20"/><path d="M39 50l7.5-9 6 4.5L61 34"/><path d="M55 34h6v6"/></svg>
+          <p class="format__n">02</p>
+          <h3>Distribution only</h3>
+          <p class="format__tag">Commission based</p>
+          <p>We run the online side; you keep the keys.</p>
+          <p class="format__who">For you if you already have someone on site.</p>
+          <span class="pill pill--line format__go">Details <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="format format--link" data-rise="-.58" href="#lease">
+          <svg class="format__art" viewBox="0 0 72 72" aria-hidden="true"><path d="M16 7h28l13 13v45H16z"/><path d="M44 7v13h13"/><path d="M25 31h23M25 39h23M25 47h13"/><path d="M25 57c2.5-5.5 4.6-5.5 5.6-.4s3.2 4.2 4.8-.8 4-3.2 4.8-.2 3.2 1.4 6.8-2"/></svg>
+          <p class="format__n">03</p>
+          <h3>Fixed-rent lease</h3>
+          <p class="format__tag">Fixed monthly rent</p>
+          <p>We invest in your home and pay you a fixed rent every month.</p>
+          <p class="format__who">For selected homes in high-yield destinations.</p>
+          <span class="pill pill--line format__go">Details <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="format format--link" data-rise="-.46" href="#monthly">
+          <svg class="format__art" viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="13" width="56" height="50" rx="3"/><path d="M8 26h56M22 7v12M50 7v12"/><path d="M17 35h6M29 35h6M41 35h6M53 35h2M17 45h6M29 45h6M41 45h6M17 55h6M29 55h6"/><path d="M39 52l5 5 11-12"/></svg>
+          <p class="format__n">04</p>
+          <h3>Monthly stays</h3>
+          <p class="format__tag">Commission based</p>
+          <p>Guests who come for a month or more. Same team, same care.</p>
+          <p class="format__who">For Barcelona homes, today and after 2028.</p>
+          <span class="pill pill--line format__go">Details <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        </div>
+        <p class="owners__go"><a class="pill pill--line" href="#full">Each formula in detail <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="owners owners--detail" data-nav="light" aria-label="The four formulas in detail">
+    <div class="wrap section">
       <div class="formats formats--full" data-reveal>
         <article class="format" id="full">
           <svg class="format__art" viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-32 36 36)"><circle cx="20" cy="36" r="13"/><circle cx="15.5" cy="36" r="3.4"/><path d="M33 36h33M53 36v9.5M61 36v7"/></g></svg>
@@ -134,7 +187,7 @@
             <li>A clear monthly statement</li>
           </ul>
           <dl><dt class="smallcaps">You keep</dt><dd>Nothing to manage.</dd></dl>
-          <a class="pill pill--main" href="contact.html?i=owner&amp;f=full" data-ask="full">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="pill pill--main" href="estimate.html?f=full&amp;from=owners-owners">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
         <article class="format" id="distribution">
           <svg class="format__art" viewBox="0 0 72 72" aria-hidden="true"><rect x="5" y="12" width="62" height="46" rx="3"/><path d="M5 23h62"/><path d="M11 17.5h.01M16 17.5h.01M21 17.5h.01"/><rect x="12" y="30" width="20" height="14" rx="1.5"/><path d="M12 50h20"/><path d="M39 50l7.5-9 6 4.5L61 34"/><path d="M55 34h6v6"/></svg>
@@ -151,7 +204,7 @@
           </ul>
           <p class="format__also">Software can set a price; it cannot stage a home or answer a guest in their own language.</p>
           <dl><dt class="smallcaps">You keep</dt><dd>Check-in, cleaning and upkeep.</dd></dl>
-          <a class="pill pill--line" href="contact.html?i=owner&amp;f=distribution" data-ask="distribution">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="pill pill--line" href="estimate.html?f=distribution&amp;from=owners-owners">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
         <article class="format" id="lease">
           <svg class="format__art" viewBox="0 0 72 72" aria-hidden="true"><path d="M16 7h28l13 13v45H16z"/><path d="M44 7v13h13"/><path d="M25 31h23M25 39h23M25 47h13"/><path d="M25 57c2.5-5.5 4.6-5.5 5.6-.4s3.2 4.2 4.8-.8 4-3.2 4.8-.2 3.2 1.4 6.8-2"/></svg>
@@ -167,7 +220,7 @@
             <li>One contact for everything</li>
           </ul>
           <dl><dt class="smallcaps">You keep</dt><dd>A fixed rent — and nothing to manage.</dd></dl>
-          <a class="pill pill--line" href="contact.html?i=owner&amp;f=lease" data-ask="lease">Ask for a lease offer <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="pill pill--line" href="estimate.html?f=lease&amp;from=owners-owners">Ask for a lease offer <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
         
         <article class="format" id="monthly">
@@ -185,7 +238,7 @@
           </ul>
           <a class="arrow-link" href="monthly-stays.html">Monthly stays, in detail <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
           <dl><dt class="smallcaps">You keep</dt><dd>Your home, between stays if you wish.</dd></dl>
-          <a class="pill pill--line" href="contact.html?i=owner&amp;f=longstay&amp;where=Barcelona" data-ask="longstay" data-where="Barcelona">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="pill pill--line" href="estimate.html?f=longstay&amp;where=Barcelona&amp;from=owners-owners">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
       </div>
       <p class="owners__note" data-reveal>Own a home in Barcelona? <a href="barcelona-2028.html">See what we propose until 2028, and after</a></p>
@@ -221,11 +274,12 @@
         <p class="eyebrow">The technology we use</p>
         <h2 class="tech__title" id="techTitle">In every <em>home.</em></h2>
       </div>
+      
       <ul class="tech__list">
-        <li><b>Minut</b><span>Noise monitoring — it measures decibels, it records nothing</span></li>
-        <li><b>X-Sense</b><span>Smoke and carbon-monoxide alarm</span></li>
-        <li><b>Tado°</b><span>Smart thermostat</span></li>
-        <li><b>Google Nest</b><span>Smart control</span></li>
+        <li><img class="tech__logo tech__logo--minut" src="../assets/images/Tech/tech-minut.svg" alt="Minut" width="129" height="40" loading="lazy" decoding="async"><span>Noise monitoring — it measures decibels, it records nothing</span></li>
+        <li><img class="tech__logo tech__logo--xsense" src="../assets/images/Tech/tech-xsense.svg" alt="X-Sense" width="296" height="40" loading="lazy" decoding="async"><span>Smoke and carbon-monoxide alarm</span></li>
+        <li><img class="tech__logo tech__logo--tado" src="../assets/images/Tech/tech-tado.svg" alt="tado°" width="109" height="40" loading="lazy" decoding="async"><span>Smart thermostat</span></li>
+        <li><img class="tech__logo tech__logo--nest" src="../assets/images/Tech/tech-nest.svg" alt="Google Nest" width="115" height="40" loading="lazy" decoding="async"><span>Smart control</span></li>
       </ul>
       <p class="tech__note smallcaps">Product names are trademarks of their owners.</p>
     </div>
@@ -261,7 +315,7 @@
           <details><summary>Where do you work?</summary><p>Wherever your home has the potential. Barcelona has been our base since 2006; we open a new destination as soon as a home there joins us — once our market study confirms its potential.</p></details>
         </div>
       </div>
-      <p class="owners__go owners__go--steps" data-reveal><a class="pill pill--main" href="contact.html?i=owner" data-ask="estimate">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      <p class="owners__go owners__go--steps" data-reveal><a class="pill pill--main" href="estimate.html?from=owners-sheet">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
     </div>
   </section>
 
@@ -277,8 +331,8 @@
         <p class="eyebrow">Already renting it out?</p>
         <h2 class="display display--sm">Send us your listing. <em>We&rsquo;ll give you our feedback — free.</em></h2>
       </div>
-      <form class="capture" action="contact.html" method="get" data-ask-form="review" data-reveal>
-        <input type="hidden" name="i" value="owner">
+      <form class="capture" action="estimate.html" method="get" data-reveal>
+        <input type="hidden" name="from" value="owners-owners">
         <input type="hidden" name="f" value="review">
         <label><span class="smallcaps">Your listing link or address</span>
           <input type="text" name="listing" placeholder="Your Airbnb or Booking.com link, or your address" autocomplete="off">
@@ -324,7 +378,7 @@
       <div>
         <h4 class="smallcaps">Work with us</h4>
         <ul>
-          <li><a href="contact.html?i=owner" data-ask="estimate">What could my home earn?</a></li>
+          <li><a href="estimate.html?from=foot">What could my home earn?</a></li>
           <li><a href="barcelona-2028.html">Barcelona, until 2028 and after</a></li>
           <li><a href="monthly-stays.html">Monthly stays</a></li>
         </ul>
@@ -346,9 +400,9 @@
   </div>
 </footer>
 
-<script src="site.js?v=0312a" defer></script>
+<script src="site.js?v=0712b" defer></script>
 <script src="consent.js" defer></script>
-<script src="form.js?v=0312a" defer></script>
+<script src="form.js?v=0712b" defer></script>
 <div class="preview-tag" aria-hidden="true">Preview — not public yet</div><style>.preview-tag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;padding:5px 12px;border-radius:999px;background:rgb(15 14 12 / .78);color:#F7F4EE;font:600 11px/1 "Outfit",sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}</style>
 </body>
 </html>
