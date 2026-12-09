@@ -12,12 +12,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact — Cocoon</title>
-<meta name="description" content="Tell us about your property or your project. Cocoon Holidays SL, Pg. Madoz 6, 08002 Barcelona.">
+<meta name="description" content="Tell us about your home: we answer every owner personally. Cocoon Holidays SL, Pg. Madoz 6, 08002 Barcelona.">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cocoon">
 <meta property="og:title" content="Contact — Cocoon">
-<meta property="og:description" content="Tell us about your property or your project. Cocoon Holidays SL, Pg. Madoz 6, 08002 Barcelona.">
+<meta property="og:description" content="Tell us about your home: we answer every owner personally. Cocoon Holidays SL, Pg. Madoz 6, 08002 Barcelona.">
 <meta property="og:url" content="https://cocoonplaces.com/contact.html">
 <meta property="og:image" content="https://cocoonplaces.com/assets/images/w/contact-plaza-1120.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#F7F4EE">
 <link rel="preload" as="font" href="../assets/fonts/outfit-latin-wght.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="../assets/fonts/instrument-sans-latin-wght.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=0712b">
+<link rel="stylesheet" href="site.css?v=0912d">
 </head>
 <body class="has-bar">
 
@@ -65,16 +65,16 @@
     <svg viewBox="0 0 1432 242" fill="currentColor" aria-hidden="true"><use href="#cocoon"/></svg>
   </a>
   <nav class="nav__links" id="navLinks" aria-label="Primary">
-    <a class="nav__link" href="owners.html" data-page="owners">Owners</a>
-    <a class="nav__link" href="results.html" data-page="results">Results</a>    <a class="nav__link" href="agency.html" data-page="agency">Our agency</a>
+    <a class="nav__link" href="services.html" data-page="services">Services</a>
+    <a class="nav__link" href="results.html" data-page="results">Results</a>    <a class="nav__link" href="agency.html" data-page="agency">Agency</a>
     <a class="nav__link" href="contact.html" data-page="contact" aria-current="page">Contact</a>
-    <a class="pill pill--main nav__cta-m" href="estimate.html?from=nav">
+    <a class="pill pill--main nav__cta-m" href="contact.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   </nav>
   <div class="nav__right">
-    <a class="pill nav__cta" href="estimate.html?from=nav">
+    <a class="pill nav__cta" href="contact.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
@@ -86,86 +86,70 @@
 
 <main>
   
-  <section class="sheet page-top contactk" data-nav="light">
-    <div class="wrap section" style="padding-top:var(--s4)">
-      <div class="contactk__head" data-reveal>
+  <section class="sheet page-top cx" data-nav="light" aria-labelledby="contactTitle">
+    <div class="wrap section cx__in">
+      <div class="cx__text" data-reveal>
         <p class="eyebrow">Contact</p>
-        <h1 class="display mag">We'd love to <em>hear about your home.</em></h1>
-        <p class="lede">Choose how you would like to work with us, then tell us about your home. We answer every owner personally.</p>
+        <h1 class="display mag" id="contactTitle">We'd love to <em>hear about your home.</em></h1>
+        <p class="lede">We answer every owner personally.</p>
+        <p class="cx__who"><img src="../assets/images/w/team-mathieu-760.webp" alt="Mathieu Quintart, founder and CEO of Cocoon" width="760" height="950" decoding="async"><span class="smallcaps"><b>Mathieu Quintart</b>Founder &amp; CEO</span></p>
+        <ul class="cx__direct" id="direct" aria-label="Reach us directly">
+          <li><span class="smallcaps">Phone</span><a href="tel:+34935005058">+34 93 500 50 58</a></li>
+          <li><span class="smallcaps">Email</span><a href="mailto:mat@cocoonbarcelona.com">mat@cocoonbarcelona.com</a></li>
+          <li><span class="smallcaps">WhatsApp</span><a data-wa href="https://wa.me/34935005058" target="_blank" rel="noopener">Message us</a></li>
+        </ul>
       </div>
-      <div class="contactk__choices" role="group" aria-label="Choose a formula" data-reveal>
-          <button class="choice" type="button" data-f="full" aria-pressed="false" aria-controls="contactPanel">
-            <svg class="choice__art" viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-32 36 36)"><circle cx="20" cy="36" r="13"/><circle cx="15.5" cy="36" r="3.4"/><path d="M33 36h33M53 36v9.5M61 36v7"/></g></svg>
-            <span class="choice__n">01</span>
-            <span class="choice__t">Full service</span>
-            <span class="choice__d">We run everything. You have nothing to manage.</span>
-          </button>
-          <button class="choice" type="button" data-f="distribution" aria-pressed="false" aria-controls="contactPanel">
-            <svg class="choice__art" viewBox="0 0 72 72" aria-hidden="true"><rect x="5" y="12" width="62" height="46" rx="3"/><path d="M5 23h62"/><path d="M11 17.5h.01M16 17.5h.01M21 17.5h.01"/><rect x="12" y="30" width="20" height="14" rx="1.5"/><path d="M38 44l8-8 6 6 9-11"/></svg>
-            <span class="choice__n">02</span>
-            <span class="choice__t">Distribution only</span>
-            <span class="choice__d">We run the online side; you keep the keys.</span>
-          </button>
-          <button class="choice" type="button" data-f="lease" aria-pressed="false" aria-controls="contactPanel">
-            <svg class="choice__art" viewBox="0 0 72 72" aria-hidden="true"><path d="M16 7h28l13 13v45H16z"/><path d="M44 7v13h13"/><path d="M25 31h23M25 39h23M25 47h13"/><path d="M25 57c2.5-5.5 4.6-5.5 5.6-.4s3.2 4.2 4.8-.8 4-3.2 4.8-.2 3.2 1.4 6.8-2"/></svg>
-            <span class="choice__n">03</span>
-            <span class="choice__t">Fixed-rent lease</span>
-            <span class="choice__d">We pay you a fixed rent, every month.</span>
-          </button>
-          <button class="choice" type="button" data-f="longstay" aria-pressed="false" aria-controls="contactPanel">
-            <svg class="choice__art" viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="13" width="56" height="50" rx="3"/><path d="M8 26h56M22 7v12M50 7v12"/><path d="M17 35h6M29 35h6M41 35h6M53 35h2M17 45h6M29 45h6M41 45h6M17 55h6M29 55h6"/><path d="M39 52l5 5 11-12"/></svg>
-            <span class="choice__n">04</span>
-            <span class="choice__t">Monthly stays</span>
-            <span class="choice__d">Guests for a month or more.</span>
-          </button>
-      </div>
-      <p class="contactk__other"><button class="linklike" type="button" data-f="other" aria-controls="contactPanel">Something else? Write to us</button></p>
-      <div class="contactk__panel" id="contactPanel">
-        <h2 class="contact__formtitle" id="formTitle">Your home, in a few lines</h2>
-        <form class="form" id="contactForm" novalidate data-send>
-          <input type="hidden" name="intent" id="intent" value="owner">
-          <input type="hidden" name="formula" id="formula" value="">
+      <div class="cx__card" id="write">
+        <form class="form cx__form" id="contactForm" action="mailto:mat@cocoonbarcelona.com" method="post" enctype="text/plain" novalidate>
+          
+          <input type="hidden" name="lead">
+          <input type="hidden" name="from">
+          <input type="hidden" name="referrer">
+          <input type="hidden" name="utm_source">
+          <input type="hidden" name="utm_medium">
+          <input type="hidden" name="utm_campaign">
+          <input type="hidden" name="landed">
+          <input type="hidden" name="formula">
+          <input type="hidden" name="where">
+          
+          <p class="form__hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+          <div class="cx__head full">
+            <h2 class="cx__q" id="formTitle">Write to us.</h2>
+            <p class="cx__sub" id="formSub" hidden></p>
+          </div>
           <label><span class="smallcaps">Name</span><input type="text" name="name" autocomplete="name" required></label>
           <label><span class="smallcaps">Email</span><input type="email" name="email" autocomplete="email" required></label>
           <label><span class="smallcaps">Phone or WhatsApp (optional)</span><input type="tel" name="phone" autocomplete="tel"></label>
           <label class="form__callback"><input type="checkbox" name="callback" value="Yes"><span>Call me back</span></label>
-          <label class="full"><span class="smallcaps">Your property, or your project</span>
-            <textarea name="message" id="message" rows="5" placeholder="Address, size, current status, what you'd like us to do…"></textarea>
+          
+          <label class="full"><span class="smallcaps">Your listing link or address</span>
+            <input type="text" name="listing" placeholder="Your Airbnb or Booking.com link, or your address" autocomplete="off">
+          </label>
+          <label class="full"><span class="smallcaps">Your message (optional)</span>
+            <textarea name="message" rows="3"></textarea>
           </label>
           <label class="form__consent full">
-            <input type="checkbox" name="consent" required>
+            <input type="checkbox" name="consent" value="Yes" required>
             <span>I agree that Cocoon Holidays SL uses these details to answer my enquiry. <a href="legal.html#privacy">Privacy policy</a></span>
           </label>
           <div class="form__send">
-            <button class="pill pill--main" type="submit">
-              Send enquiry
-              <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
-            </button>
+            <button class="pill pill--main pill--lg" type="submit">Send <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></button>
             <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
           </div>
         </form>
+
+        <div class="cx__thanks" id="thanks" tabindex="-1" hidden>
+          <p class="eyebrow">Received</p>
+          <p class="cx__q">Thank you<span data-name></span>. <em data-next>We answer every owner personally.</em></p>
+          <p class="cx__mail" data-mail hidden>Your email app has opened with your message ready: press Send to reach us.</p>
+          <p class="cx__after"><a class="pill pill--line pill--direct" data-wa href="https://wa.me/34935005058" target="_blank" rel="noopener"><svg class="pill__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.3 0-7.6 3-7.6 6.9 0 2 .9 3.8 2.4 5.1l-.6 3 3.1-1.6c.9.3 1.8.4 2.7.4 4.3 0 7.6-3 7.6-6.9S14.3 2.5 10 2.5z"/><path d="M7.2 8.2c.4 1.7 1.9 3.3 3.9 3.9l1-1.1 1.6.8"/></svg>WhatsApp</a> <a class="pill pill--line" href="results.html">See our results <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="artband" data-nav="terra" aria-label="Our conviction">
-    <div class="wrap section">
-      <p class="artband__line" data-reveal>Every great stay <em>starts with a conversation.</em></p>
-    </div>
-  </section>
-
-  <section class="sheet contactk__info" id="direct" data-nav="light" aria-label="The agency">
-    <div class="wrap contactk__infoin" data-reveal>
-      <div><p class="smallcaps">The agency</p><p><b>Cocoon Holidays SL</b><br>Pg. Madoz 6, 1-1<br>08002 Barcelona, Spain</p></div>
-      <div><p class="smallcaps">Phone</p><p><a href="tel:+34935005058">+34 93 500 50 58</a></p></div>
-      <div><p class="smallcaps">Email</p><p><a href="mailto:hello@cocoonbarcelona.com">hello@cocoonbarcelona.com</a></p></div>
-      <div><p class="smallcaps">WhatsApp</p><p><a class="pill pill--line pill--direct" href="https://wa.me/34935005058" target="_blank" rel="noopener"><svg class="pill__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.3 0-7.6 3-7.6 6.9 0 2 .9 3.8 2.4 5.1l-.6 3 3.1-1.6c.9.3 1.8.4 2.7.4 4.3 0 7.6-3 7.6-6.9S14.3 2.5 10 2.5z"/><path d="M7.2 8.2c.4 1.7 1.9 3.3 3.9 3.9l1-1.1 1.6.8"/></svg>WhatsApp</a></p></div>
-      <p class="contactk__legal smallcaps">CIF B64508005 · Member of Apartur · <a href="legal.html">Legal notice · Privacy · Cookies</a></p>
     </div>
   </section>
 </main>
 
-<aside class="wacard" id="wacard" aria-label="WhatsApp" data-hide-at="#direct" data-delay="1000" hidden>
+<aside class="wacard" id="wacard" aria-label="WhatsApp" data-mini hidden>
   <button class="wacard__x" type="button" aria-label="Minimise"><span aria-hidden="true">×</span></button>
   <img class="wacard__face" src="../assets/images/w/team-sabrina-760.webp" alt="Sabrina Bedin, managing partner at Cocoon" width="760" height="950" loading="lazy" decoding="async">
   <p class="wacard__kicker smallcaps">Prefer to chat?</p>
@@ -181,13 +165,13 @@
   <div class="wrap">
     <div class="pressband__in" data-reveal>
       <p class="press__label smallcaps">Member of Apartur · As recommended by</p>
-      <div class="press__names">
-        <span>National Geographic</span>
-        <span>Lonely Planet</span>
-        <span>El País</span>
-        <span>The Times</span>
-        <span>GQ</span>
-        <span>Le Routard</span>
+      <div class="press__names press__names--logos">
+        <img class="press__logo press__logo--natgeo" src="../assets/images/Press/press-natgeo.svg" alt="National Geographic" width="208" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--lonely" src="../assets/images/Press/press-lonely.svg" alt="Lonely Planet" width="248" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--elpais" src="../assets/images/Press/press-elpais.svg" alt="El País" width="183" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--times" src="../assets/images/Press/press-times.webp" alt="The Times" width="335" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--gq" src="../assets/images/Press/press-gq.svg" alt="GQ" width="74" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--routard" src="../assets/images/Press/press-routard.webp" alt="Le Routard" width="120" height="40" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -202,19 +186,22 @@
       <div>
         <h4 class="smallcaps">Explore</h4>
         <ul>
-          <li><a href="owners.html">Owners</a></li>
+          <li><a href="services.html">Services</a></li>
           <li><a href="results.html">Results</a></li>
-          <li><a href="barcelona-2028.html">Barcelona 2028</a></li>
-          <li><a href="agency.html">Our agency</a></li>
+          <li><a href="agency.html">Agency</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div>
         <h4 class="smallcaps">Work with us</h4>
         <ul>
-          <li><a href="estimate.html?from=foot">What could my home earn?</a></li>
-          <li><a href="barcelona-2028.html">Barcelona, until 2028 and after</a></li>
-          <li><a href="monthly-stays.html">Monthly stays</a></li>
+          <li><a href="contact.html?from=foot">What should my home earn?</a></li>
+          <li><a href="services.html#full">Full service</a></li>
+          <li><a href="services.html#distribution">Distribution only</a></li>
+          <li><a href="services.html#lease">Fixed-rent lease</a></li>
+          <li><a href="services.html#monthly">Monthly stays</a></li>
+          <li class="foot__bcn"><a href="barcelona-2028.html">Barcelona 2028</a></li>
         </ul>
       </div>
       <div>
@@ -234,49 +221,9 @@
   </div>
 </footer>
 
-<script>
-// ── 02/12 : les quatre formules ; un clic deplie le formulaire, regle sur la formule.
-//    Pre-remplissage par l'adresse, pour les liens des autres pages :
-//    ?i=owner|other, &f=<formule>, &where=…, &listing=…  (l'envoi est dans form.js)
-(function () {
-  var panel = document.getElementById('contactPanel'), form = document.getElementById('contactForm');
-  var intent = document.getElementById('intent'), formula = document.getElementById('formula');
-  var title = document.getElementById('formTitle'), message = document.getElementById('message');
-  var q = new URLSearchParams(location.search);
-  var NAMES = {full: 'Full service', distribution: 'Distribution only', lease: 'Fixed-rent lease', longstay: 'Monthly stays'};
-  var ALIAS = {barcelona: 'full', review: 'distribution'};
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cards = [].slice.call(document.querySelectorAll('[data-f]'));
-  function open(f, scroll) {
-    var other = f === 'other';
-    intent.value = other ? 'other' : 'owner';
-    formula.value = NAMES[f] || '';
-    if (NAMES[f]) form.setAttribute('data-mode', 'owner'); else form.removeAttribute('data-mode');
-    title.textContent = NAMES[f] ? NAMES[f] + ' — your home, in a few lines' : other ? 'Your message' : 'Your home, in a few lines';
-    cards.forEach(function (c) { var on = c.getAttribute('data-f') === f; c.setAttribute('aria-pressed', String(on)); c.setAttribute('aria-expanded', String(on)); });
-    panel.hidden = false;
-    requestAnimationFrame(function () { panel.classList.add('is-open'); });
-    if (scroll) panel.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'start'});
-  }
-  cards.forEach(function (c) { c.addEventListener('click', function () { open(c.getAttribute('data-f'), true); }); });
-  var f = q.get('f'); f = ALIAS[f] || f;
-  var i = q.get('i');
-  if (i === 'other') open('other', false);
-  else if (NAMES[f]) open(f, false);
-  else if (i) open('', false);
-  else panel.hidden = true;          // arrivee directe : les cartes d'abord
-  if (['owner', 'other'].indexOf(i) < 0 && i) intent.value = 'owner';
-  var lines = [];
-  if (q.get('f') === 'barcelona') lines.push('Barcelona — until 2028, and after');
-  if (q.get('f') === 'review') lines.push('Distribution only — free listing review');
-  if (q.get('where')) lines.push('Property location: ' + q.get('where').slice(0, 200));
-  if (q.get('listing')) lines.push('Listing: ' + q.get('listing').slice(0, 300));
-  if (lines.length) message.value = lines.join('\n') + '\n\n';
-})();
-</script>
-<script src="site.js?v=0712b" defer></script>
+<script src="site.js?v=0912d" defer></script>
 <script src="consent.js" defer></script>
-<script src="form.js?v=0712b" defer></script>
+<script src="contact.js?v=0912d" defer></script>
 <div class="preview-tag" aria-hidden="true">Preview — not public yet</div><style>.preview-tag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;padding:5px 12px;border-radius:999px;background:rgb(15 14 12 / .78);color:#F7F4EE;font:600 11px/1 "Outfit",sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}</style>
 </body>
 </html>

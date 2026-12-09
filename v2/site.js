@@ -147,6 +147,7 @@
   // Le HTML porte deja les valeurs finales : sans IntersectionObserver ou en
   // reduced-motion, elles restent simplement affichees.
 
+
   var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var out3 = function (t) { return 1 - Math.pow(1 - t, 3); };
 
@@ -163,9 +164,21 @@
   //    transform et opacity seulement, un rAF, et seulement quand la bande est
   //    pres de l'ecran. En reduced-motion (ou sans IntersectionObserver), rien
   //    n'est fixe : .stage--live n'est pas pose, la CSS montre tout, immobile.
+  //    07/12 (Mathieu, Owners) : data-stage="flow". Les quatre formules COMPLETES
+  //    (971 px de haut) ne tiennent pas dans un ecran fige : la bande n'est plus
+  //    fixee. Les cartes montent l'une apres l'autre quand leur rangee entre a
+  //    l'ecran (data-rise = decalage) ; les photos traversent l'ECRAN comme avant,
+  //    mais seulement la ou la bande est visible (elle coupe ce qui depasse), et
+  //    passent sous les cartes. p suit la traversee de la bande, du bas au haut.
   var stage = document.querySelector('[data-stage]');
   if (stage && !calm.matches && 'IntersectionObserver' in window) {
-    stage.classList.add('stage--live');
+    var flow = stage.getAttribute('data-stage') === 'flow';
+    // 08/12 (2) (Mathieu : « bloquer l'effet avec le titre au dessus ») : le bloc qui se fige est .formats__stick
+    // (le titre, les quatre cartes, la phrase Barcelona), et non plus la rangee de cartes seule
+    var sRow = flow && (stage.querySelector('.formats__stick') || stage.querySelector('.formats'));
+    var sNote = flow && stage.querySelector('[data-note]');
+    var sStick = 0, sTall = false, sSlope = 0;
+    stage.classList.add(flow ? 'stage--flow' : 'stage--live');
     var sPhotos = [].slice.call(stage.querySelectorAll('.sp'));
     var sCards = [].slice.call(stage.querySelectorAll('[data-rise]'));
     var sGo = stage.querySelector('.owners__go');
@@ -175,6 +188,50 @@
       var r = stage.getBoundingClientRect(), vh = window.innerHeight;
       var span = Math.max(1, r.height - vh);
       var p = clamp01(-r.top / span);
+      if (flow) {
+        // de -0,5 (la bande entre par le bas) a 1,55 (elle sort par le haut) : les
+        // departs (data-d) et durees (data-l) de la scene figee servent tels quels
+        // 09/12 (2) (Mathieu : « regle bien l'effet pour que quand on passe a la section suivante la transition soit
+        // bonne ») : une photo monte 2 a 3 fois plus vite que la page. Si elle part assez tot, le haut de la section
+        // suivante ne la rattrape jamais : la DERNIERE part quand le bas de la scene est encore a (sa hauteur + 80 px)
+        // sous l'ecran. Les photos continuent ensuite de passer pendant la pause, au-dessus de la section suivante,
+        // et aucune n'est coupee par son bord.
+        //  Chaque photo compte avec SA hauteur : la pente retenue est celle de la plus exigeante.
+        if (!sSlope) sPhotos.forEach(function (el) { sSlope = Math.max(sSlope, (parseFloat(el.dataset.d) + 0.5) / Math.max(1, r.height - el.offsetHeight - 80)); });
+        p = -0.5 + sSlope * (vh - r.top);
+        // 07/12 (Mathieu : « pas encore visibles, elles apparaissent une par une, sans transparence ») :
+        // la progression de la PAUSE (la rangee collee sous le menu) fait monter les cartes, opaques,
+        // depuis sous l'ecran, l'une apres l'autre ; avant la pause, elles sont hors de l'ecran.
+        var hold = sRow.parentNode, hr = hold.getBoundingClientRect();
+        if (!sTall) sStick = parseFloat(getComputedStyle(sRow).top) || sStick;
+        var stickTop = sStick;
+        // ecran trop bas pour le bloc entier : il ne se fige pas (il defile normalement)
+        var tall = sRow.offsetHeight > vh - stickTop - 8;
+        if (tall !== sTall) { sTall = tall; stage.classList.toggle('stage--tall', tall); }
+        // 07/12 (6) (Mathieu : « la page est quasiment vide… elles doivent venir tres vite, l'une apres
+        // l'autre, apres le titre ») : elles montent DES QUE la rangee entre a l'ecran, et sont toutes
+        // en place avant qu'elle se pose sous le menu ; la pause garde les photos qui passent dessous.
+        // 07/12 (8) : un peu plus lentes et plus espacees ; la derniere se pose au tout debut de la pause
+        var hp = Math.min(2, Math.max(0, (vh - hr.top) / Math.max(1, vh - stickTop)));
+        sPhotos.forEach(function (el) {
+          var t = clamp01((p - parseFloat(el.dataset.d)) / parseFloat(el.dataset.l));
+          var h = el.offsetHeight;
+          var y = (1 - t) * (vh + 40) + t * (-h - 40) - r.top;
+          var rot = (parseFloat(el.dataset.r) || 0) * (1 - t);
+          el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
+        });
+        sCards.forEach(function (el, k) {
+          var t = out3(clamp01((hp - 0.04 - k * 0.21) / 0.42));
+          el.style.transform = t >= 1 ? '' : 'translate3d(0,' + ((1 - t) * (vh + 40)).toFixed(1) + 'px,0)';
+        });
+        // 08/12 (2) (Mathieu : « amener plus vite le Barcelona 2028 ») : la phrase arrive juste apres la 4e carte
+        if (sNote) {
+          var n = out3(clamp01((hp - 1.1) / 0.16));
+          sNote.style.opacity = n.toFixed(3);
+          sNote.style.transform = n >= 1 ? '' : 'translate3d(0,' + ((1 - n) * 18).toFixed(1) + 'px,0)';
+        }
+        return;
+      }
       // 20/11 (Mathieu : « figees quand on arrive ») : les cartes suivent une
       // progression qui commence DES L'ENTREE de la bande par le bas de l'ecran
       // (pe < 0 tant qu'elle n'est pas collee en haut) ; les photos gardent p.
@@ -211,8 +268,110 @@
     addEventListener('scroll', function () {
       if (sNear && !sTick) { sTick = true; requestAnimationFrame(sFrame); }
     }, {passive: true});
-    addEventListener('resize', function () { if (sNear) sFrame(); }, {passive: true});
+    addEventListener('resize', function () { sSlope = 0; if (sNear) sFrame(); }, {passive: true});
     sFrame();
+  }
+
+  // ── 09/12 (4) (Mathieu : « le jaune des 3 case studies doit venir de gauche a droite quand la section est en pleine
+  //    page pour qu'on voie l'effet ») : le calque jaune part quand toute la section est a l'ecran (ou qu'elle le
+  //    remplit), une seule fois. Sans script ou en mouvement reduit, le jaune est la d'emblee.
+  var c3 = document.querySelector('.cases3'), c3w = c3 && c3.querySelector('.cases3__wash');
+  if (c3w && !calm.matches && 'IntersectionObserver' in window) {
+    c3.classList.add('cases3--js');
+    var c3io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var full = e.intersectionRatio >= 0.95 || e.intersectionRect.height >= window.innerHeight * 0.9;
+        if (full) { c3w.classList.add('is-in'); c3io.disconnect(); }
+      });
+    }, {threshold: [0, 0.25, 0.5, 0.75, 0.9, 0.95, 1]});
+    c3io.observe(c3);
+  }
+
+  // ── le panneau d'une formule (Services ; 08/12, 2 ; Mathieu : « mieux un panneau que 4 pages ») : un clic sur
+  //    une carte (ou une ancre #full, #distribution, #lease, #monthly, d'ou qu'elle vienne) ouvre la formule
+  //    sous la scene, a sa couleur ; une seule a la fois ; « × » ou Echap referme. Sans ce script, les quatre
+  //    formules restent visibles, a la suite. La couleur descend (CSS, .is-wiping) ; ici, on ne pose que des etats.
+  var fp = document.querySelector('.fpanel');
+  if (fp) {
+    var fOnes = [].slice.call(fp.querySelectorAll('.fone'));
+    var fTabs = [].slice.call(fp.querySelectorAll('[role="tab"]'));
+    var fCards = [].slice.call(document.querySelectorAll('[data-open]'));
+    var fNav = {terra: 'terra', sky: 'sky', sun: 'light', ink: 'dark'};
+    var fNow = null, fFrom = null;
+    var fOne = function (id) { var el = id && document.getElementById(id); return el && fOnes.indexOf(el) >= 0 ? el : null; };
+    var fState = function (id) {
+      fTabs.forEach(function (t) { var on = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on || !id ? 0 : -1; });
+      fCards.forEach(function (c) { var on = c.getAttribute('data-open') === id; c.classList.toggle('is-on', on); c.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+    };
+    // un lien direct (#lease) : le navigateur cale lui aussi la page sur la formule ; cette marge l'amene au
+    // meme endroit que nous, le haut du panneau (offsetTop : sans la translation de l'entree)
+    var fMargin = function (one) {
+      var y = 0, el = one;
+      while (el && el !== fp) { y += el.offsetTop; el = el.offsetParent; }
+      one.style.scrollMarginTop = Math.max(0, y - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0)) + 'px';
+    };
+    var fTop = function (how) { scrollTo({top: Math.round(fp.getBoundingClientRect().top + pageYOffset), behavior: how}); };
+    var fOpen = function (id, o) {
+      var one = fOne(id); if (!one) return;
+      o = o || {};
+      // la couleur d'avant reste dessous pendant que la nouvelle descend
+      var prev = fNow ? getComputedStyle(fp).getPropertyValue('--fp-bg').trim() : '';
+      if (prev) fp.style.setProperty('--fp-prev', prev); else fp.style.removeProperty('--fp-prev');
+      var tone = one.getAttribute('data-tone');
+      fp.hidden = false;
+      fOnes.forEach(function (a) { a.hidden = a !== one; });
+      fp.setAttribute('data-tone', tone);
+      fp.setAttribute('data-nav', fNav[tone] || 'light');
+      fState(id); fNow = id;
+      fMargin(one);
+      if (!calm.matches) { fp.classList.remove('is-wiping'); void fp.offsetWidth; fp.classList.add('is-wiping'); }
+      if (o.url !== false && history.replaceState) history.replaceState(null, '', '#' + id);
+      if (o.scroll !== false) fTop(o.jump || calm.matches ? 'instant' : 'smooth');
+      if (o.focus !== false) one.focus({preventScroll: true});
+      dispatchEvent(new Event('scroll'));
+    };
+    var fClose = function () {
+      if (!fNow) return;
+      fp.hidden = true; fOnes.forEach(function (a) { a.hidden = true; });
+      fp.removeAttribute('data-tone'); fp.setAttribute('data-nav', 'light'); fp.classList.remove('is-wiping');
+      fState(null); fNow = null;
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      var back = fFrom || fCards[0];
+      if (back) { back.scrollIntoView({block: 'center', behavior: 'instant'}); back.focus({preventScroll: true}); }
+      dispatchEvent(new Event('scroll'));
+    };
+    fp.classList.add('fpanel--js'); fp.hidden = true;
+    fOnes.forEach(function (a) { a.hidden = true; });
+    fState(null);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      var id = a && a.getAttribute('href').slice(1);
+      if (!fOne(id)) return;
+      e.preventDefault();
+      var tab = a.getAttribute('role') === 'tab';
+      if (!tab) fFrom = a.hasAttribute('data-open') ? a : fFrom;
+      fOpen(id, {scroll: !tab, focus: !tab});
+    });
+    fp.querySelector('.fpanel__x').addEventListener('click', fClose);
+    fp.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { fClose(); return; }
+      var i = fTabs.indexOf(e.target);
+      if (i < 0 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      e.preventDefault();
+      var t = fTabs[(i + (e.key === 'ArrowRight' ? 1 : fTabs.length - 1)) % fTabs.length];
+      fOpen(t.getAttribute('aria-controls'), {scroll: false, focus: false}); t.focus();
+    });
+    addEventListener('hashchange', function () { var id = location.hash.slice(1); if (fOne(id) && id !== fNow) fOpen(id, {url: false}); });
+    // un lien direct (services.html#lease) : la formule est ouverte a l'arrivee
+    var fHash = location.hash.slice(1);
+    if (fOne(fHash)) {
+      fOpen(fHash, {url: false, jump: true, focus: false});
+      // les polices et les images arrivent apres : on recale tant que la personne n'a pas defile elle-meme
+      var fMoved = false, fSettle = function () { if (fMoved || fNow !== fHash) return; fMargin(fOne(fHash)); fTop('instant'); };
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { addEventListener(ev, function () { fMoved = true; }, {passive: true, once: true}); });
+      addEventListener('load', function () { fSettle(); setTimeout(fSettle, 250); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fSettle);
+    }
   }
 
   // ── le moment rouge (v5 ; reference Index Ventures) : quand la bande des
@@ -224,14 +383,29 @@
     // 20/11 : data-tint="ink" fait passer la page au NOIR (Barcelona 2028, les
     // slogans) : body.is-inked ; sans valeur, c'est le rouge de la home.
     var tinted = new Set();
-    var tio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) tinted.add(e.target); else tinted.delete(e.target); });
+    // 07/12 (Mathieu : « la page doit devenir rouge une fois que la crique disparait ») :
+    // data-tint-after="<selecteur>" retient le rouge tant que cet element est encore a l'ecran
+    // (sous le menu). Sur la home : la photo de la crique.
+    var navEl = document.getElementById('nav');
+    var gone = function (el) {
+      var sel = el.getAttribute('data-tint-after'), a = sel && document.querySelector(sel);
+      return !a || a.getBoundingClientRect().bottom <= (navEl ? navEl.getBoundingClientRect().bottom : 0);
+    };
+    var tApply = function () {
       var ink = false, red = false;
-      tinted.forEach(function (el) { if (el.getAttribute('data-tint') === 'ink') ink = true; else red = true; });
+      tinted.forEach(function (el) { if (el.getAttribute('data-tint') === 'ink') ink = true; else if (gone(el)) red = true; });
       document.body.classList.toggle('is-tinted', red);
       document.body.classList.toggle('is-inked', ink);
+    };
+    var tio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) tinted.add(e.target); else tinted.delete(e.target); });
+      tApply();
     }, {rootMargin: '-46% 0px -46% 0px'});
     tintEls.forEach(function (el) { tio.observe(el); });
+    if (tintEls.some(function (el) { return el.hasAttribute('data-tint-after'); })) {
+      var tTick = false;
+      addEventListener('scroll', function () { if (tinted.size && !tTick) { tTick = true; requestAnimationFrame(function () { tTick = false; tApply(); }); } }, {passive: true});
+    }
   }
 
   // ── la banniere Barcelona 2028 de la home (13/11, soir) : son bouton la ferme

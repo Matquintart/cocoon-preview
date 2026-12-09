@@ -35,7 +35,7 @@
 <link rel="preload" as="font" href="../assets/fonts/outfit-latin-wght.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="../assets/fonts/instrument-sans-latin-wght.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="../assets/fonts/instrument-sans-latin-italic-wght.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=0712b">
+<link rel="stylesheet" href="site.css?v=0912d">
 </head>
 <body class="has-bar has-press">
 
@@ -75,16 +75,16 @@
     <svg viewBox="0 0 1432 242" fill="currentColor" aria-hidden="true"><use href="#cocoon"/></svg>
   </a>
   <nav class="nav__links" id="navLinks" aria-label="Primary">
-    <a class="nav__link" href="owners.html" data-page="owners">Owners</a>
-    <a class="nav__link" href="results.html" data-page="results">Results</a>    <a class="nav__link" href="agency.html" data-page="agency">Our agency</a>
+    <a class="nav__link" href="services.html" data-page="services">Services</a>
+    <a class="nav__link" href="results.html" data-page="results">Results</a>    <a class="nav__link" href="agency.html" data-page="agency">Agency</a>
     <a class="nav__link" href="contact.html" data-page="contact">Contact</a>
-    <a class="pill pill--main nav__cta-m" href="estimate.html?from=nav">
+    <a class="pill pill--main nav__cta-m" href="contact.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   </nav>
   <div class="nav__right">
-    <a class="pill nav__cta" href="estimate.html?from=nav">
+    <a class="pill nav__cta" href="contact.html?from=nav">
       Get an estimate
       <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
@@ -105,8 +105,8 @@
         <p class="hero__sub rise d3">We manage them for you — and rank them among the best-rated in their destination.</p>
       </div>
       <div class="hero__acts">
-        <a class="pill pill--main pill--lg rise d4" href="estimate.html?from=home-hero">
-          What could my home earn?
+        <a class="pill pill--main pill--lg rise d4" href="contact.html?from=home-hero">
+          What should my home earn?
           <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
       </div>
@@ -127,12 +127,12 @@
         <div class="proof__cell">
           
           <b data-count="94" data-prefix="Up to " data-suffix="%">Up to 94%</b>
-          <span class="smallcaps">Occupancy · our top homes in Barcelona · last 12 months</span>
+          <span class="smallcaps">Occupancy of our top homes · last 12 months</span>
           <a class="arrow-link" href="#outperform">How we outperform <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="proof__cell">
           <b data-count="5" data-from="100" data-prefix="Top " data-suffix="%">Top 5%</b>
-          <span class="smallcaps">Of homes on Airbnb · Guest favourites</span>
+          <span class="smallcaps">Ranking on the main platforms</span>
         </div>
         <div class="proof__cell">
           <b data-count="2000" data-sep="," data-suffix="+">2,000+</b>
@@ -141,7 +141,7 @@
         
         <div class="proof__cell proof__cell--terra">
           <b data-count="24" data-div="10" data-prefix="×">×2.4</b>
-          <span class="smallcaps">Revenue · vs the Barcelona average</span>
+          <span class="smallcaps">Revenue · vs the destination average</span>
           <a class="arrow-link" href="results.html#numbers">How we measure it <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -153,32 +153,19 @@
     <div class="wrap">
       <div class="pressband__in">
         <p class="press__label smallcaps">Member of Apartur · As recommended by</p>
-        <div class="press__names">
-          <span>National Geographic</span>
-          <span>Lonely Planet</span>
-          <span>El País</span>
-          <span>The Times</span>
-          <span>GQ</span>
-          <span>Le Routard</span>
+        <div class="press__names press__names--logos">
+          <img class="press__logo press__logo--natgeo" src="../assets/images/Press/press-natgeo.svg" alt="National Geographic" width="208" height="40" loading="lazy" decoding="async">
+          <img class="press__logo press__logo--lonely" src="../assets/images/Press/press-lonely.svg" alt="Lonely Planet" width="248" height="40" loading="lazy" decoding="async">
+          <img class="press__logo press__logo--elpais" src="../assets/images/Press/press-elpais.svg" alt="El País" width="183" height="40" loading="lazy" decoding="async">
+          <img class="press__logo press__logo--times" src="../assets/images/Press/press-times.webp" alt="The Times" width="335" height="40" loading="lazy" decoding="async">
+          <img class="press__logo press__logo--gq" src="../assets/images/Press/press-gq.svg" alt="GQ" width="74" height="40" loading="lazy" decoding="async">
+          <img class="press__logo press__logo--routard" src="../assets/images/Press/press-routard.webp" alt="Le Routard" width="120" height="40" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
   </section>
 
   
-  <section class="quickreview" data-nav="light" aria-label="Free listing review">
-    <div class="wrap quickreview__in" data-reveal>
-      <p class="quickreview__title">Already renting it out? <em>Send us your listing.</em><span>We&rsquo;ll give you our feedback — free.</span></p>
-      <form class="capture capture--inline" action="estimate.html" method="get">
-        <input type="hidden" name="from" value="home-quickreview">
-        <input type="hidden" name="f" value="review">
-        <label><span class="smallcaps">Your listing link or address</span>
-          <input type="text" name="listing" placeholder="Your listing link, or your address" autocomplete="off">
-        </label>
-        <button class="pill pill--main" type="submit">Get a free listing review <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></button>
-      </form>
-    </div>
-  </section>
 
   <section class="outperform" id="outperform" data-nav="light" aria-labelledby="outTitle">
     <div class="wrap section">
@@ -187,11 +174,13 @@
           <p class="eyebrow">How we outperform</p>
           
           <h2 class="display mag" id="outTitle">Better stays. Better ranking. <em>Better income.</em></h2>
-          <p class="lede">Not everything is AI: people make the difference. Even in a crowded market, our homes rank among the best-rated — adding value to every night sold.</p>
         </div>
+        
         <div class="outperform__body" data-reveal>
-          <p class="outperform__text">We use market intelligence to set our prices — and people to create the experience. By putting people at the centre, every guest gets a five-star experience: welcomed in person, answered in their own language, in a home prepared against a checklist of 100+ points. We optimise how each home looks — styling, photos, listing. Better experiences bring better reviews, better reviews a higher ranking — and a higher ranking, more value per booking.</p>
-          <p class="outperform__cta"><a class="pill pill--main" href="estimate.html?from=home-outperform">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--line" href="owners.html#sauce">The Cocoon method <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+          <p class="lede">Not everything is AI: <em>people make the difference.</em></p>
+          
+          <p class="outperform__sum">Every guest gets a five-star experience: welcomed in person, in a home prepared against a checklist of 100+ points. We optimise how each home looks — styling, photos, listing. Better reviews bring a higher ranking, and more value per booking.</p>
+          <p class="outperform__cta"><a class="pill pill--line" href="services.html#sauce">The Cocoon method <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
         </div>
       </div>
       
@@ -209,7 +198,7 @@
         <div class="outba__text">
           <p class="eyebrow">Cocoon Case Study 01</p>
           <p class="outba__title">Nearly turned down. <em>Now in the top 5%.</em></p>
-          <p>A sad apartment, badly arranged. We restyled it and took its terrace as far as it could go — then the Cocoon method. Booked 93.7% of the last twelve months; its revenue has more than doubled.</p>
+          <p>Booked 93.7% of the last twelve months. Revenue more than doubled.</p>
           <a class="arrow-link" href="results.html#terrace">See the case study <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -233,20 +222,19 @@
     </figure>
   </section>
 
-  <section class="voices" id="voices" data-tint data-nav="light" aria-labelledby="voicesTitle">
+  <section class="voices" id="voices" data-tint data-tint-after=".cove__photo" data-nav="light" aria-labelledby="voicesTitle">
     <div class="wrap section">
       <div class="voices__owner" data-reveal>
         <p class="eyebrow" id="voicesTitle">What owners say</p>
         <blockquote class="voices__quote">“It now earns more than before — and we have nothing to deal with.”</blockquote>
         <div class="voices__who">
-          <p><b>Rosario</b><span class="smallcaps">Owner · Full service</span></p>
-          <a class="pill pill--line" href="results.html">See our results <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p><b>Javier Rocasalba</b><span class="smallcaps">Owner · Full service</span></p>
         </div>
       </div>
       <div class="voices__us">
         <div class="voices__usText" data-reveal>
           <h2 class="display" id="statementTitle">Anyone can list a holiday home.<br><em>Not everyone can make it earn more, year after year.</em></h2>
-          <p class="lede">Since 2006, we have done one thing: make holiday homes perform.</p>
+          <p class="lede">Since 2006, we have done one thing: make holiday homes perform. Some owners have been with us for more than 15 years.</p>
           <a class="pill pill--line" href="results.html">See our results <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="founders">
@@ -263,17 +251,27 @@
     </div>
   </section>
 
+  
+  <section class="sheet ways" id="ways" data-nav="light" aria-labelledby="waysTitle">
+    <div class="wrap section">
+      <h2 class="ways__title" id="waysTitle" data-reveal>Four ways <em>to work with us.</em></h2>
+      <ul class="ways__list">
+        <li><a href="services.html#full"><span class="ways__rest"><span class="num">01</span><b>Full service</b><i>We run everything.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span><span class="ways__band" aria-hidden="true"><span class="num">01</span><b>Full service</b><i>We run everything.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span></a></li>
+        <li><a href="services.html#distribution"><span class="ways__rest"><span class="num">02</span><b>Distribution only</b><i>You keep the keys.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span><span class="ways__band" aria-hidden="true"><span class="num">02</span><b>Distribution only</b><i>You keep the keys.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span></a></li>
+        <li><a href="services.html#lease"><span class="ways__rest"><span class="num">03</span><b>Fixed-rent lease</b><i>A rent, every month.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span><span class="ways__band" aria-hidden="true"><span class="num">03</span><b>Fixed-rent lease</b><i>A rent, every month.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span></a></li>
+        <li><a href="services.html#monthly"><span class="ways__rest"><span class="num">04</span><b>Monthly stays</b><i>A month or more.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span><span class="ways__band" aria-hidden="true"><span class="num">04</span><b>Monthly stays</b><i>A month or more.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  
   <section class="sheet bcnhome" id="barcelona-2028" data-nav="light" aria-labelledby="bcnTitle">
-    <div class="wrap section bcnhome__in">
-      <figure class="bcnhome__img">
-        <img src="../assets/images/w/band-bcn-port-1200.webp" alt="Barcelona and its port, seen from above in the afternoon sun" width="1200" height="750" loading="lazy" decoding="async">
-      </figure>
-      <div class="bcnhome__text" data-reveal>
-        <p class="eyebrow">Barcelona owners</p>
-        <h2 class="display display--sm" id="bcnTitle">If our licences end in November&nbsp;2028, <em>let's make every season count.</em></h2>
-        <p class="lede">What your home earns until then, and what it becomes after.</p>
-        <p class="bcnhome__go"><a class="pill pill--line" href="barcelona-2028.html">Barcelona 2028 <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a> <a class="pill pill--main" href="estimate.html?f=barcelona&amp;where=Barcelona&amp;from=home-barcelona-2028">What could my home earn? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
-      </div>
+    <div class="wrap">
+      <a class="bcnstrip" href="barcelona-2028.html">
+        <img src="../assets/images/w/band-bcn-port-1200.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <span class="bcnstrip__text"><span class="eyebrow">Barcelona owners</span><b id="bcnTitle">If our licences end in November&nbsp;2028, <em>let's make every season count.</em></b></span>
+        <span class="bcnstrip__go smallcaps">Barcelona 2028 <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
     </div>
   </section>
 
@@ -283,7 +281,7 @@
         <p class="eyebrow">Already renting it out?</p>
         <h2 class="display display--sm">Send us your listing. <em>We&rsquo;ll give you our feedback — free.</em></h2>
       </div>
-      <form class="capture" action="estimate.html" method="get" data-reveal>
+      <form class="capture" action="contact.html" method="get" data-reveal>
         <input type="hidden" name="from" value="home-review">
         <input type="hidden" name="f" value="review">
         <label><span class="smallcaps">Your listing link or address</span>
@@ -304,13 +302,13 @@
   <div class="wrap">
     <div class="pressband__in" data-reveal>
       <p class="press__label smallcaps">Member of Apartur · As recommended by</p>
-      <div class="press__names">
-        <span>National Geographic</span>
-        <span>Lonely Planet</span>
-        <span>El País</span>
-        <span>The Times</span>
-        <span>GQ</span>
-        <span>Le Routard</span>
+      <div class="press__names press__names--logos">
+        <img class="press__logo press__logo--natgeo" src="../assets/images/Press/press-natgeo.svg" alt="National Geographic" width="208" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--lonely" src="../assets/images/Press/press-lonely.svg" alt="Lonely Planet" width="248" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--elpais" src="../assets/images/Press/press-elpais.svg" alt="El País" width="183" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--times" src="../assets/images/Press/press-times.webp" alt="The Times" width="335" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--gq" src="../assets/images/Press/press-gq.svg" alt="GQ" width="74" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--routard" src="../assets/images/Press/press-routard.webp" alt="Le Routard" width="120" height="40" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -325,19 +323,22 @@
       <div>
         <h4 class="smallcaps">Explore</h4>
         <ul>
-          <li><a href="owners.html">Owners</a></li>
+          <li><a href="services.html">Services</a></li>
           <li><a href="results.html">Results</a></li>
-          <li><a href="barcelona-2028.html">Barcelona 2028</a></li>
-          <li><a href="agency.html">Our agency</a></li>
+          <li><a href="agency.html">Agency</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="faq.html">FAQ</a></li>
         </ul>
       </div>
       <div>
         <h4 class="smallcaps">Work with us</h4>
         <ul>
-          <li><a href="estimate.html?from=foot">What could my home earn?</a></li>
-          <li><a href="barcelona-2028.html">Barcelona, until 2028 and after</a></li>
-          <li><a href="monthly-stays.html">Monthly stays</a></li>
+          <li><a href="contact.html?from=foot">What should my home earn?</a></li>
+          <li><a href="services.html#full">Full service</a></li>
+          <li><a href="services.html#distribution">Distribution only</a></li>
+          <li><a href="services.html#lease">Fixed-rent lease</a></li>
+          <li><a href="services.html#monthly">Monthly stays</a></li>
+          <li class="foot__bcn"><a href="barcelona-2028.html">Barcelona 2028</a></li>
         </ul>
       </div>
       <div>
@@ -366,15 +367,25 @@ const SLIDES = [{"n":"01","place":"barcelona","w":[1700,2560],"alt":"Barcelona",
 
 const IMG = '../assets/images/w/';
 
+// 08/12 (Mathieu : « pas toujours Barcelone ») : la vue de depart est une vue
+// de LIEU tiree au hasard a chaque visite. Rien n'est garde dans le navigateur
+// (la page legale promet un seul element stocke). ?hero=<n> fixe la vue : les
+// outils de mesure s'en servent.
+var PLACES = SLIDES.map(function (s, i) { return s.where ? i : -1; }).filter(function (i) { return i >= 0; });
+var heroQ = new URLSearchParams(location.search).get('hero'), forced = parseInt(heroQ, 10);
+// un navigateur pilote par un outil part de la vue 0 (mesures stables), sauf ?hero=random
+var START = (navigator.webdriver && heroQ !== 'random') || !PLACES.length ? 0 : PLACES[Math.floor(Math.random() * PLACES.length)];
+if (forced >= 0 && forced < SLIDES.length) START = forced;
+
 // la premiere vue se charge tout de suite ; les suivantes une par une, juste
 // avant d'etre montrees — sinon neuf photos en 2560 partent au chargement.
 document.getElementById('heroBack').innerHTML = SLIDES.map(function (s, i) {
   var set = s.w.map(function (w) { return IMG + 'slide-' + s.n + '-' + w + '.webp ' + w + 'w'; }).join(', ');
   var src = IMG + 'slide-' + s.n + '-1700.webp';
-  var load = i === 0
+  var load = i === START
     ? 'srcset="' + set + '" src="' + src + '" fetchpriority="high"'
     : 'data-srcset="' + set + '" data-src="' + src + '"';
-  return '<figure class="hero__slide' + (i === 0 ? ' is-active' : '') + '" data-place="' + s.place + '">' +
+  return '<figure class="hero__slide' + (i === START ? ' is-active' : '') + '" data-place="' + s.place + '">' +
     '<img ' + load + ' sizes="100vw" alt="' + s.alt + '" width="1700" height="956" decoding="async"></figure>';
 }).join('');
 
@@ -390,7 +401,7 @@ var whereEl = document.getElementById('heroWhere');
 var homeEl = document.getElementById('heroHome');
 var homeTop = homeEl.querySelector('.hero__homeTop');
 var calm  = matchMedia('(prefers-reduced-motion: reduce)');
-var idx = 0, timer = null;
+var idx = START, timer = null;
 var PACE = 4500;        // 6 s etait trop lent (Mathieu, 02/11)
 
 function hydrate(i) {
@@ -460,11 +471,10 @@ if ('IntersectionObserver' in window) {
   new IntersectionObserver(function (es) { heroSeen = es[0].isIntersecting; play(); }).observe(heroEl);
 }
 document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(timer); else play(); });
-show(0); play();
+show(START); play();
 </script>
-<script src="site.js?v=0712b" defer></script>
+<script src="site.js?v=0912d" defer></script>
 <script src="consent.js" defer></script>
-<script src="form.js?v=0712b" defer></script>
 <div class="preview-tag" aria-hidden="true">Preview — not public yet</div><style>.preview-tag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;padding:5px 12px;border-radius:999px;background:rgb(15 14 12 / .78);color:#F7F4EE;font:600 11px/1 "Outfit",sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}</style>
 </body>
 </html>

@@ -28,7 +28,7 @@
 html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:90px}
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
 body{margin:0; background:var(--bone); color:var(--ink);
-  font:500 1rem/1.75 "Instrument Sans",system-ui,sans-serif; -webkit-font-smoothing:antialiased}
+  font:500 1.125rem/1.75 "Instrument Sans",system-ui,sans-serif; -webkit-font-smoothing:antialiased}
 a{color:inherit}
 svg{display:block}
 button{font:inherit; color:inherit}
@@ -43,7 +43,7 @@ button{font:inherit; color:inherit}
 .bar__logo:focus-visible{outline:2px solid currentColor; outline-offset:6px}
 .back{display:inline-flex; align-items:center; gap:.6rem; padding:.66rem 1.15rem;
   border:1px solid rgba(15,14,12,.28); border-radius:var(--radius-pill); text-decoration:none;
-  font:600 .62rem/1 "Outfit",sans-serif; letter-spacing:.15em; text-transform:uppercase;
+  font:600 .8125rem/1 "Outfit",sans-serif; letter-spacing:.15em; text-transform:uppercase;
   transition:background-color .4s var(--ease), color .4s var(--ease), transform .4s var(--ease)}
 .back svg{width:14px; height:9px; transform:rotate(180deg)}
 .back:hover,.back:focus-visible{background:var(--ink); color:var(--bone); border-color:var(--ink); outline:none}
@@ -51,31 +51,31 @@ button{font:inherit; color:inherit}
 .back:active{transform:translateY(1px)}
 
 .page{max-width:780px; margin:0 auto; padding:var(--s6) var(--gutter) var(--s6)}
-.eyebrow{margin:0 0 var(--s2); font:500 .7rem/1 "Outfit",sans-serif; letter-spacing:.3em;
+.eyebrow{margin:0 0 var(--s2); font:500 .875rem/1 "Outfit",sans-serif; letter-spacing:.3em;
   text-transform:uppercase; color:var(--terra)}
 h1{margin:0 0 var(--s3); font:600 clamp(2rem,4.2vw,3.2rem)/1.1 "Outfit",sans-serif; letter-spacing:-.03em}
 .toc{display:flex; flex-wrap:wrap; gap:.6rem; margin:0 0 var(--s5); padding:0; list-style:none}
 .toc a{display:inline-flex; padding:.6rem 1.05rem; border:1px solid rgba(15,14,12,.22);
   border-radius:var(--radius-pill); text-decoration:none;
-  font:600 .62rem/1 "Outfit",sans-serif; letter-spacing:.15em; text-transform:uppercase;
+  font:600 .8125rem/1 "Outfit",sans-serif; letter-spacing:.15em; text-transform:uppercase;
   transition:background-color .4s var(--ease), color .4s var(--ease)}
 .toc a:hover,.toc a:focus-visible{background:var(--ink); color:var(--bone); outline:none}
 .toc a:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
 section{padding-top:var(--s4); margin-top:var(--s4); border-top:1px solid var(--rule-dark)}
 h2{margin:0 0 var(--s3); font:600 clamp(1.4rem,2.4vw,1.9rem)/1.2 "Outfit",sans-serif; letter-spacing:-.02em}
-h3{margin:var(--s4) 0 var(--s1); font:600 1.05rem/1.35 "Outfit",sans-serif; letter-spacing:-.01em}
+h3{margin:var(--s4) 0 var(--s1); font:600 1.2rem/1.35 "Outfit",sans-serif; letter-spacing:-.01em}
 p,li{color:#2A2825}
 ul{padding-left:1.1rem}
 dl{display:grid; grid-template-columns:minmax(9rem,auto) 1fr; gap:.55rem 1.5rem; margin:0}
-dt{font:500 .64rem/1.9 "Outfit",sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--graphite)}
+dt{font:500 .8125rem/1.9 "Outfit",sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--graphite)}
 dd{margin:0}
 .todo{display:inline-block; padding:.1rem .5rem; background:#F3E1D9; color:#8A3E25;
-  font:600 .82rem/1.6 "Instrument Sans",sans-serif}
+  font:600 .9375rem/1.6 "Instrument Sans",sans-serif}
 .linklike{border:0; background:none; padding:0; cursor:pointer; color:var(--terra);
   border-bottom:1px solid currentColor; font:inherit}
 .linklike:hover,.linklike:focus-visible{color:var(--ink); outline:none}
 .linklike:focus-visible{outline:2px solid currentColor; outline-offset:3px}
-.updated{margin-top:var(--s5); font:500 .62rem/1.5 "Outfit",sans-serif; letter-spacing:.18em;
+.updated{margin-top:var(--s5); font:500 .8125rem/1.5 "Outfit",sans-serif; letter-spacing:.18em;
   text-transform:uppercase; color:var(--graphite)}
 @media (max-width:620px){ dl{grid-template-columns:1fr} }
 </style>
@@ -120,7 +120,7 @@ dd{margin:0}
       <dt>Company</dt><dd>Cocoon Holidays SL</dd>
       <dt>CIF</dt><dd>B64508005</dd>
       <dt>Registered office</dt><dd>Pg. Madoz 6, 1-1, 08002 Barcelona, Spain</dd>
-      <dt>Email</dt><dd><a href="mailto:hello@cocoonbarcelona.com">hello@cocoonbarcelona.com</a></dd>
+      <dt>Email</dt><dd><a href="mailto:mat@cocoonbarcelona.com">mat@cocoonbarcelona.com</a></dd>
       <dt>Phone</dt><dd><a href="tel:+34935005058">+34 93 500 50 58</a></dd>
       <dt>Commercial register</dt><dd><span class="todo">To complete: Registro Mercantil de Barcelona — tomo, folio, hoja</span></dd>
       <dt>Activity</dt><dd>Management and operation of short-stay holiday homes</dd>
@@ -134,7 +134,7 @@ dd{margin:0}
     <h3>Who is responsible for your data</h3>
     <p>Cocoon Holidays SL, with the details given in the legal notice above.</p>
     <h3>What we collect, and why</h3>
-    <p>Only what you send us through our forms: your name, your email, your phone number if you give it, what you tell us about your home, and your message. On our estimate form, we also note which page you came from, so that we know which of our pages help owners. We use it to answer your enquiry and, if you wish, to prepare an estimate or a proposal for your property or your project.</p>
+    <p>Only what you send us through our forms: your name, your email, your phone number if you give it, what you tell us about your home, and your message. On our contact form, we also note which page you came from, so that we know which of our pages help owners. We use it to answer your enquiry and, if you wish, to prepare an estimate or a proposal for your property or your project.</p>
     <h3>Legal basis</h3>
     <p>Your consent, given when you tick the box on the form, and the steps you ask us to take before a possible contract (article 6.1.a and 6.1.b of the General Data Protection Regulation).</p>
     <h3>How long we keep it</h3>
@@ -142,7 +142,7 @@ dd{margin:0}
     <h3>Who sees it</h3>
     <p>Our team only. We do not sell or share your data. It may be processed by the providers that host our email and our files (Google Workspace), under contract and for that purpose alone.</p>
     <h3>Your rights</h3>
-    <p>You can ask to access, correct or delete your data, to restrict or object to its use, to receive it in a portable format, and to withdraw your consent at any time, by writing to <a href="mailto:hello@cocoonbarcelona.com">hello@cocoonbarcelona.com</a>. If you believe your rights have not been respected, you can complain to the Spanish data protection authority, the AEPD (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>
+    <p>You can ask to access, correct or delete your data, to restrict or object to its use, to receive it in a portable format, and to withdraw your consent at any time, by writing to <a href="mailto:mat@cocoonbarcelona.com">mat@cocoonbarcelona.com</a>. If you believe your rights have not been respected, you can complain to the Spanish data protection authority, the AEPD (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>
   </section>
 
   <section id="cookies">
