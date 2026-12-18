@@ -1,23 +1,7 @@
-/* Consentement aux cookies — une seule source pour toutes les pages.
- *
- * Regle (Mathieu, 02/11/2026) : du tracage viendra, donc une vraie banniere.
- * Refuser doit etre aussi facile qu'accepter : deux pilules identiques, jamais
- * un « Accept » colore face a un lien gris. Rien de mesurant n'est charge avant
- * un « Accept » explicite. Le choix est garde dans le navigateur (stockage
- * strictement necessaire, exempte de consentement).
- *
- * Pour brancher un outil de mesure le jour venu : l'ajouter dans loadAnalytics()
- * et NULLE PART AILLEURS. Changer CONSENT_KEY redemande le choix a tout le monde
- * (a faire si la liste des outils change).
- *
- * Toute page qui inclut ce fichier recoit la banniere ; tout element portant
- * data-consent-open la rouvre.
- */
 (function () {
   var CONSENT_KEY = 'cocoon-consent-v1';
 
   function loadAnalytics() {
-    // le portillon. Aucun outil n'est branche a ce jour (02/11/2026).
   }
 
   function read() { try { return JSON.parse(localStorage.getItem(CONSENT_KEY)); } catch (e) { return null; } }
@@ -25,8 +9,6 @@
     try { localStorage.setItem(CONSENT_KEY, JSON.stringify({analytics: ok, at: new Date().toISOString()})); } catch (e) {}
   }
 
-  // en bas a droite, petite : elle ne doit masquer ni « List your property »
-  // ni la ligne des destinations du hero.
   var css = '' +
     '.consent{position:fixed;right:clamp(1rem,2.4vw,2rem);bottom:clamp(1rem,2.4vw,2rem);z-index:60;' +
     'width:min(380px,calc(100vw - 2rem));padding:1.35rem 1.4rem 1.25rem;color:#F7F4EE;' +
@@ -50,7 +32,6 @@
     '@media (prefers-reduced-motion:reduce){.consent{transition:none}}';
 
   var policy = document.documentElement.getAttribute('data-legal') || 'legal.html';
-  // 18/12 : les traductions (window.COCOON_L10N, pose par build-i18n.py sur les pages traduites)
   var L10N = window.COCOON_L10N || {};
   function t(s) { return L10N[s] || s; }
   var html = '' +
