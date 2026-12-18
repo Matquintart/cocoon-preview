@@ -78,7 +78,22 @@ dd{margin:0}
 .updated{margin-top:var(--s5); font:500 .8125rem/1.5 "Outfit",sans-serif; letter-spacing:.18em;
   text-transform:uppercase; color:var(--graphite)}
 @media (max-width:620px){ dl{grid-template-columns:1fr} }
+  /* 18/12 : sur telephone, la barre ne garde que le logo (il ramene a l'accueil) et « Contact » :
+     « Back to home » passait sur trois lignes */
+  @media (max-width:620px){
+    .bar{gap:var(--s2)}
+    .bar__logo{width:92px}
+    .bar > div .back:last-child{display:none}
+    .back{min-height:2.75rem; white-space:nowrap}
+  }
 </style>
+
+<link rel="alternate" hreflang="en" href="https://cocoonplaces.com/legal.html">
+<link rel="alternate" hreflang="es" href="https://cocoonplaces.com/es/legal.html">
+<link rel="alternate" hreflang="fr" href="https://cocoonplaces.com/fr/legal.html">
+<link rel="alternate" hreflang="it" href="https://cocoonplaces.com/it/legal.html">
+<link rel="alternate" hreflang="x-default" href="https://cocoonplaces.com/legal.html">
+
 </head>
 <body>
 

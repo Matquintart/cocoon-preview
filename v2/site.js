@@ -58,9 +58,13 @@
     if (menu) {
       var setMenu = function (open) {
         nav.classList.toggle('nav--open', open);
+        // 18/12 : sur telephone le menu couvre l'ecran ; la page ne defile pas dessous
+        root.classList.toggle('menu-open', open);
         menu.setAttribute('aria-expanded', open ? 'true' : 'false');
       };
       menu.addEventListener('click', function () { setMenu(!nav.classList.contains('nav--open')); });
+      // si la fenetre s'elargit menu ouvert (telephone tourne), on le referme
+      addEventListener('resize', function () { if (innerWidth > 860 && nav.classList.contains('nav--open')) setMenu(false); }, {passive: true});
       nav.querySelectorAll('.nav__links a').forEach(function (a) {
         a.addEventListener('click', function () { setMenu(false); });
       });
@@ -76,11 +80,37 @@
   // ── les chiffres montent, une seule fois, a l'entree dans le champ.
   //    2006 est une DATE : la faire compter depuis zero n'aurait aucun sens,
   //    ses quatre chiffres roulent et se fixent. Les autres comptent vraiment.
+  // ── la mesure d'audience (18/12/2026) : sept gestes, envoyes a l'outil SANS COOKIE s'il est branche
+  //    (Plausible ou Umami : voir tools/analytics/LISEZMOI.md). Sans outil, cocoonTrack ne fait rien.
+  //    Aucune donnee personnelle : le nom d'un geste, la page, le bouton (?from=), la langue.
+  window.cocoonTrack = function (name, props) {
+    try {
+      if (window.plausible) window.plausible(name, {props: props || {}});
+      else if (window.umami && window.umami.track) window.umami.track(name, props || {});
+    } catch (e) {}
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a, [data-open]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '', page = location.pathname.split('/').pop() || 'index.html', lang = root.lang || 'en';
+    if (a.hasAttribute('data-open')) window.cocoonTrack('Formula opened', {formula: a.getAttribute('data-open'), lang: lang});
+    else if (/^https:\/\/(wa\.me|api\.whatsapp\.com)/.test(href)) window.cocoonTrack('WhatsApp', {page: page, lang: lang});
+    else if (/^tel:/.test(href)) window.cocoonTrack('Phone', {page: page, lang: lang});
+    else if (/^mailto:/.test(href)) window.cocoonTrack('Email', {page: page, lang: lang});
+    else if (/contact\.html/.test(href)) window.cocoonTrack('CTA', {from: (href.match(/[?&]from=([^&#]+)/) || [])[1] || 'link', page: page, lang: lang});
+  }, true);
+  document.addEventListener('submit', function (e) {
+    if (e.target.matches && e.target.matches('form.capture')) window.cocoonTrack('Listing card', {page: location.pathname.split('/').pop() || 'index.html', lang: root.lang || 'en'});
+  }, true);
+
+  // 18/12 : les traductions. Sur une page traduite, build-i18n.py pose window.COCOON_L10N.
+  var L10N = window.COCOON_L10N || {};
+  var tr = function (s) { return L10N[s] || s; };
   var fmt = function (n, el) {
     var sep = el.getAttribute('data-sep');
     // data-div (26/11) : un chiffre a virgule. « ×2.4 » compte 0 → 24, affiche n / 10
     var div = parseInt(el.getAttribute('data-div') || '1', 10);
-    var v = div > 1 ? (n / div).toFixed(String(div).length - 1) : sep !== null ? String(n).replace(/\B(?=(\d{3})+$)/g, sep || ',') : String(n);
+    var v = div > 1 ? (n / div).toFixed(String(div).length - 1).replace('.', /^(es|fr|it)/.test(root.lang) ? ',' : '.') : sep !== null ? String(n).replace(/\B(?=(\d{3})+$)/g, sep || ',') : String(n);
     return (el.getAttribute('data-prefix') || '') + v + (el.getAttribute('data-suffix') || '');
   };
   var run = function (el) {
@@ -171,7 +201,8 @@
   //    mais seulement la ou la bande est visible (elle coupe ce qui depasse), et
   //    passent sous les cartes. p suit la traversee de la bande, du bas au haut.
   var stage = document.querySelector('[data-stage]');
-  if (stage && !calm.matches && 'IntersectionObserver' in window) {
+  // 18/12 : sur telephone, pas de scene (les photos passent en bande, les formules s'empilent : CSS)
+  if (stage && !calm.matches && 'IntersectionObserver' in window && !matchMedia('(max-width:860px)').matches) {
     var flow = stage.getAttribute('data-stage') === 'flow';
     // 08/12 (2) (Mathieu : « bloquer l'effet avec le titre au dessus ») : le bloc qui se fige est .formats__stick
     // (le titre, les quatre cartes, la phrase Barcelona), et non plus la rangee de cartes seule
@@ -435,7 +466,8 @@
   //    un clic sur la pastille la rouvre.
   var wa = document.getElementById('wacard'), waMini = document.getElementById('wamini');
   if (wa) {
-    var waMin = wa.hasAttribute('data-mini') && !!waMini, waPast = false, waReady = false, waY = 0, waT = 0, waVis = false;
+    var waMin = (wa.hasAttribute('data-mini') || matchMedia('(max-width:860px)').matches) && !!waMini,   /* 18/12 : sur telephone, la pastille d'emblee (la carte couvrait un tiers de l'ecran) */
+       waPast = false, waReady = false, waY = 0, waT = 0, waVis = false;
     var waAfter = wa.dataset.showAfter && document.querySelector(wa.dataset.showAfter), waBefore = !!waAfter;
     //    ni tant que le bandeau des cookies est ouvert : il est au meme endroit
     var waConsent = function () { var c = document.getElementById('consent'); return !!c && !c.hidden; };
@@ -495,7 +527,7 @@
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var tick = function () {
       var left = Math.max(0, Math.floor((until - Date.now()) / 1000));
-      cdEl.d.textContent = Math.floor(left / 86400).toLocaleString('en');
+      cdEl.d.textContent = Math.floor(left / 86400).toLocaleString(document.documentElement.lang || 'en');
       cdEl.h.textContent = pad(Math.floor(left % 86400 / 3600));
       cdEl.m.textContent = pad(Math.floor(left % 3600 / 60));
       cdEl.s.textContent = pad(left % 60);
@@ -513,7 +545,7 @@
       var on = !rb.classList.contains('is-paused');
       rb.classList.toggle('is-paused', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.querySelector('span').textContent = on ? 'Play' : 'Pause';
+      btn.querySelector('span').textContent = on ? tr('Play') : tr('Pause');
     });
   });
 

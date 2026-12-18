@@ -42,7 +42,7 @@
     '.consent__acts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}' +
     '.consent__btn{display:inline-flex;align-items:center;justify-content:center;padding:.8rem 1rem;border-radius:999px;' +
     'border:1px solid rgba(247,244,238,.45);background:none;color:#F7F4EE;cursor:pointer;' +
-    'font:600 .62rem/1 "Outfit",sans-serif;letter-spacing:.15em;text-transform:uppercase;' +
+    'font:600 .8125rem/1 "Outfit",sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:2.75rem;' +
     'transition:background-color .4s cubic-bezier(.22,1,.36,1),color .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}' +
     '.consent__btn:hover,.consent__btn:focus-visible{background:#F7F4EE;color:#0F0E0C;border-color:#F7F4EE}' +
     '.consent__btn:focus-visible{outline:2px solid #F7F4EE;outline-offset:3px}' +
@@ -50,13 +50,16 @@
     '@media (prefers-reduced-motion:reduce){.consent{transition:none}}';
 
   var policy = document.documentElement.getAttribute('data-legal') || 'legal.html';
+  // 18/12 : les traductions (window.COCOON_L10N, pose par build-i18n.py sur les pages traduites)
+  var L10N = window.COCOON_L10N || {};
+  function t(s) { return L10N[s] || s; }
   var html = '' +
-    '<p class="consent__title" id="consentTitle">Cookies</p>' +
-    '<p class="consent__text" id="consentText">We’d like to measure how this site is used, to improve it. ' +
-    'Analytics cookies are only set if you accept. <a href="' + policy + '#cookies">Learn more</a></p>' +
+    '<p class="consent__title" id="consentTitle">' + t('Cookies') + '</p>' +
+    '<p class="consent__text" id="consentText">' + t('We’d like to measure how this site is used, to improve it. Analytics cookies are only set if you accept.') +
+    ' <a href="' + policy + '#cookies">' + t('Learn more') + '</a></p>' +
     '<div class="consent__acts">' +
-    '<button class="consent__btn" type="button" data-consent="reject">Decline</button>' +
-    '<button class="consent__btn" type="button" data-consent="accept">Accept</button>' +
+    '<button class="consent__btn" type="button" data-consent="reject">' + t('Decline') + '</button>' +
+    '<button class="consent__btn" type="button" data-consent="accept">' + t('Accept') + '</button>' +
     '</div>';
 
   function init() {

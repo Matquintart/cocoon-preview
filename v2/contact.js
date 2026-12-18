@@ -21,27 +21,35 @@
 (function () {
   var LEAD_ENDPOINT = '';
   var TO = 'mat@cocoonbarcelona.com';
+  // 18/12 : les traductions. Sur une page traduite, build-i18n.py pose window.COCOON_L10N
+  // (texte anglais -> texte traduit) ; tout texte AFFICHE passe par t('...').
+  // Ce qui part vers le Sheet (FORMULA, subject) reste en anglais : une seule langue a lire.
+  var L10N = window.COCOON_L10N || {};
+  function t(s) { return L10N[s] || s; }
   var T = {
-    errFields: 'Please fill in your name and a valid email.',
-    errPhone: 'Please add your phone number so that we can call you back.',
-    errConsent: 'Please tick the box so that we can use your details.',
+    errFields: t('Please fill in your name and a valid email.'),
+    errPhone: t('Please add your phone number so that we can call you back.'),
+    errConsent: t('Please tick the box so that we can use your details.'),
     subject: 'Cocoon · ',
-    fail: 'Something went wrong. Please write to us at ' + TO + ' or on WhatsApp.',
+    fail: t('Something went wrong. Please write to us at {to} or on WhatsApp.').replace('{to}', TO),
     // 09/12 (4) (Mathieu : « supprimer within one working day, pour ne pas se donner de contrainte »)
-    next: 'We answer every owner personally.',
-    nextEstimate: 'Your free estimate follows within three days.'
+    next: t('We answer every owner personally.'),
+    nextEstimate: t('Your free estimate follows within three days.')
   };
   // ce que dit le bouton clique (?f=) ; ecrit en clair dans la demande
   var FORMULA = {full: 'Full service', distribution: 'Distribution only', review: 'Free listing review',
                  lease: 'Fixed-rent lease', longstay: 'Monthly stays', barcelona: 'Barcelona — until 2028, and after'};
   // le titre du formulaire, selon la porte : [titre, ligne dessous]
-  var ESTIMATE = 'Our estimate within three days — free.';
+  var ESTIMATE = t('Our estimate within three days — free.');
   var HEAD = {
-    write: ['Write to us.', ''],
-    estimate: ['What should your home earn?', ESTIMATE],
-    review: ['Free listing review.', 'Our feedback within three days — free.'],
-    lease: ['Fixed-rent lease.', 'Ask for an offer — no commitment.']
+    write: [t('Write to us.'), ''],
+    estimate: [t('What should your home earn?'), ESTIMATE],
+    review: [t('Free listing review.'), t('Our feedback within three days — free.')],
+    lease: [t('Fixed-rent lease.'), t('Ask for an offer — no commitment.')]
   };
+  // le nom de la formule, tel qu'on l'AFFICHE dans le titre du formulaire
+  var FORMULA_SHOWN = {full: t('Full service'), distribution: t('Distribution only'), longstay: t('Monthly stays'),
+                       barcelona: t('Barcelona — until 2028, and after')};
 
   var form = document.getElementById('contactForm');
   if (!form) return;
@@ -56,7 +64,7 @@
   // ── ce que l'adresse apporte : la porte, la formule, le lien de l'annonce
   var f = q.get('f');
   var mode = f === 'review' || (q.has('listing') && !FORMULA[f]) ? 'review' : f === 'lease' ? 'lease' : FORMULA[f] ? 'formula' : q.has('from') ? 'estimate' : 'write';
-  var head = mode === 'formula' ? [FORMULA[f] + '.', 'What should your home earn? ' + ESTIMATE] : HEAD[mode];
+  var head = mode === 'formula' ? [(FORMULA_SHOWN[f] || FORMULA[f]) + '.', t('What should your home earn?') + ' ' + ESTIMATE] : HEAD[mode];
   document.getElementById('formTitle').textContent = head[0];
   var sub = document.getElementById('formSub');
   sub.textContent = head[1]; sub.hidden = !head[1];
@@ -85,7 +93,7 @@
   var phoneLabel = phone.closest('label').querySelector('span'), phoneText = phoneLabel.textContent;
   function syncPhone() {
     phone.required = callback.checked;
-    phoneLabel.textContent = callback.checked ? phoneText.replace(/\s*\(optional\)\s*$/i, '') : phoneText;
+    phoneLabel.textContent = callback.checked ? phoneText.replace(/\s*\([^)]*\)\s*$/, '') : phoneText;
   }
   callback.addEventListener('change', syncPhone);
   syncPhone();
@@ -101,7 +109,7 @@
 
   // ── ce qui part : chaque champ rempli, une seule fois (jamais le champ piege)
   function data() {
-    var d = {stage: 'complete', page: location.pathname.split('/').pop()};
+    var d = {stage: 'complete', page: location.pathname.split('/').pop(), lang: document.documentElement.lang || 'en'};
     [].forEach.call(form.elements, function (x) {
       if (!x.name || x.name === 'website' || x.type === 'button' || x.type === 'submit') return;
       if ((x.type === 'radio' || x.type === 'checkbox') && !x.checked) return;
@@ -110,10 +118,17 @@
     return d;
   }
   function post() {
-    // text/plain : pas de requete prealable ; no-cors : Apps Script ne renvoie pas d'en-tete CORS
-    return fetch(LEAD_ENDPOINT, {method: 'POST', mode: 'no-cors', keepalive: true,
-      headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data())})
-      .then(function () { return true; });
+    // 18/12 : on LIT la reponse du Sheet (« ok »). Avant, tout envoi etait compte comme reussi,
+    // meme si le script refusait la demande : le visiteur voyait « merci » et la demande etait perdue.
+    // text/plain : pas de requete prealable. Si le navigateur ne peut pas lire la reponse (CORS),
+    // on renvoie la meme demande sans la lire (no-cors) : l'identifiant evite tout doublon, et
+    // une vraie panne de reseau fait echouer cet envoi-la aussi.
+    var body = JSON.stringify(data());
+    var head = {'Content-Type': 'text/plain;charset=utf-8'};
+    return fetch(LEAD_ENDPOINT, {method: 'POST', keepalive: true, headers: head, body: body})
+      .then(function (r) { return r.text(); })
+      .then(function (txt) { if (txt.trim() !== 'ok') throw new Error('refused'); return true; },
+            function () { return fetch(LEAD_ENDPOINT, {method: 'POST', mode: 'no-cors', keepalive: true, headers: head, body: body}).then(function () { return true; }); });
   }
 
   var sent = false;
@@ -141,6 +156,7 @@
     thanks.querySelector('[data-name]').textContent = name ? ', ' + name : '';
     thanks.querySelector('[data-next]').textContent = mode === 'write' ? T.next : T.nextEstimate;
     thanks.querySelector('[data-mail]').hidden = !mail;
+    if (window.cocoonTrack && !el('website').value) window.cocoonTrack('Form sent', {door: mode, from: el('from').value, callback: callback.checked ? 'yes' : 'no', lang: document.documentElement.lang || 'en'});
     form.hidden = true;
     thanks.hidden = false;
     thanks.focus({preventScroll: true});

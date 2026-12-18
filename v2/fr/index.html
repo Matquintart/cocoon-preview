@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<script>
+  // l'animation n'est activee que si JS tourne ; et quoi qu'il arrive ensuite,
+  // un filet de securite rend tout visible au bout de 4s.
+  document.documentElement.classList.add("anim");
+  // la banniere Barcelona 2028 : si le visiteur l'a fermee, elle ne revient pas
+  // pendant la visite (sessionStorage, 13/11 nuit ; lu avant le premier
+  // affichage : pas de clignotement)
+  // 19/11 : la banniere Barcelona 2028 revient a CHAQUE chargement, sur toutes
+  // les pages ; l'ancienne memoire de fermeture est effacee (elle la cachait
+  // chez Mathieu, dans un onglet ou il l'avait fermee une fois).
+  try { sessionStorage.removeItem("cocoon.bcnbar"); localStorage.removeItem("cocoon.bcnbar"); } catch (e) {}
+  setTimeout(function () {
+    if (!document.documentElement.classList.contains("js-ok")) document.querySelectorAll("[data-reveal]").forEach(function (el) { el.classList.add("is-in"); });
+    document.documentElement.classList.add("revealed");
+  }, 4000);
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cocoon — L’agence de performance pour locations de vacances</title>
+<meta name="description" content="L’agence de performance pour locations de vacances, en activité depuis 2006. Avec nous, votre bien rapporte plus : nos meilleurs biens à Barcelone sont réservés jusqu’à 94 % de l’année et figurent parmi les mieux notés de la ville. Gestion complète ou distribution seule, à la commission.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cocoon">
+<meta property="og:title" content="Cocoon — L’agence de performance pour locations de vacances">
+<meta property="og:description" content="L’agence de performance pour locations de vacances, en activité depuis 2006. Avec nous, votre bien rapporte plus : nos meilleurs biens à Barcelone sont réservés jusqu’à 94 % de l’année et figurent parmi les mieux notés de la ville. Gestion complète ou distribution seule, à la commission.">
+<meta property="og:url" content="https://cocoonplaces.com/fr/">
+<meta property="og:image" content="https://cocoonplaces.com/assets/images/w/band-salento-1600.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F0E0C">
+<link rel="preload" as="font" href="../../assets/fonts/outfit-latin-wght.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="../../assets/fonts/instrument-sans-latin-wght.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="../../assets/fonts/instrument-sans-latin-italic-wght.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=1812a">
+
+<link rel="alternate" hreflang="en" href="https://cocoonplaces.com/">
+<link rel="alternate" hreflang="es" href="https://cocoonplaces.com/es/">
+<link rel="alternate" hreflang="fr" href="https://cocoonplaces.com/fr/">
+<link rel="alternate" hreflang="it" href="https://cocoonplaces.com/it/">
+<link rel="alternate" hreflang="x-default" href="https://cocoonplaces.com/">
+
+</head>
+<body class="has-bar has-press">
+
+<div class="bcnbar" id="bcnbar">
+  <a class="bcnbar__link" href="barcelona-2028.html">
+    <svg class="bcnbar__ico" viewBox="-272 -272 544 544" aria-hidden="true"><g class="panot__rings"><circle cx="-125" cy="-125" r="116.5"/><circle cx="-125" cy="125" r="116.5"/><circle cx="125" cy="-125" r="116.5"/><circle cx="125" cy="125" r="116.5"/></g><g class="panot__holes"><circle cx="-125" cy="-125" r="90"/><circle cx="-125" cy="125" r="90"/><circle cx="125" cy="-125" r="90"/><circle cx="125" cy="125" r="90"/></g><circle class="panot__core-ring" r="121"/><circle class="panot__core" r="95"/></svg>
+    <span class="bcnbar__long"><b>Propriétaire d’une location de vacances à Barcelone ?</b> Notre plan pour 2028</span>
+    <span class="bcnbar__short"><b>Un bien à Barcelone ?</b> Notre plan 2028</span>
+    <svg class="bcnbar__arrow" viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
+  </a>
+  <button class="bcnbar__x" type="button" aria-label="Fermer ce bandeau"><span aria-hidden="true">×</span></button>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cocoon" viewBox="0 0 1432 242">
+    <path fill-rule="evenodd" d="M215.79 38.21 A124.5 121 0 1 0 215.79 202.79 L172.14 159.14 A59.5 64.5 0 1 1 172.14 81.86 Z"/>
+    <path fill-rule="evenodd" d="M214.0 120.5 A124.5 121 0 1 1 463.0 120.5 A124.5 121 0 1 1 214.0 120.5 Z M279.0 120.5 A59.5 62 0 1 0 398.0 120.5 A59.5 62 0 1 0 279.0 120.5 Z"/>
+    <path fill-rule="evenodd" d="M686.79 38.21 A124.5 121 0 1 0 686.79 202.79 L643.14 159.14 A59.5 64.5 0 1 1 643.14 81.86 Z"/>
+    <path fill-rule="evenodd" d="M685.0 120.5 A124.5 121 0 1 1 934.0 120.5 A124.5 121 0 1 1 685.0 120.5 Z M750.0 120.5 A59.5 62 0 1 0 869.0 120.5 A59.5 62 0 1 0 750.0 120.5 Z"/>
+    <path fill-rule="evenodd" d="M941.0 120.5 A124.5 121 0 1 1 1190.0 120.5 A124.5 121 0 1 1 941.0 120.5 Z M1006.0 120.5 A59.5 62 0 1 0 1125.0 120.5 A59.5 62 0 1 0 1006.0 120.5 Z"/>
+    <path fill-rule="evenodd" d="M1213 237 L1213 5 L1276 5 L1276 28.6 A90 91 0 0 1 1431.5 91 L1431.5 237 L1369 237 L1369 91 A46.5 32.5 0 0 0 1276 91 L1276 237 Z"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 16 10">
+    <path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.4" fill="none"/>
+  </symbol>
+  <symbol id="up" viewBox="0 0 10 8"><path d="M5 0l5 8H0z" fill="currentColor"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.6l2.85 6.03 6.6.79-4.88 4.53 1.29 6.53L12 17.25l-5.86 3.23 1.29-6.53-4.88-4.53 6.6-.79z" fill="currentColor"/></symbol>
+  <filter id="rough" x="-3%" y="-30%" width="106%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency=".045 .55" numOctaves="2" seed="4" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="nav nav--dark" id="nav">
+  <span class="nav__rule nav__rule--base"></span>
+  <span class="nav__rule nav__rule--v" id="ruleLogo"></span>
+  <a class="nav__logo" href="#top" aria-label="Cocoon — accueil">
+    <svg viewBox="0 0 1432 242" fill="currentColor" aria-hidden="true"><use href="#cocoon"/></svg>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="Navigation principale">
+    <a class="nav__link" href="services.html" data-page="services">Services</a>
+    <a class="nav__link" href="results.html" data-page="results">Résultats</a>    <a class="nav__link" href="agency.html" data-page="agency">Agence</a>
+    <a class="nav__link" href="contact.html" data-page="contact">Contact</a>
+    <a class="pill pill--main nav__cta-m" href="contact.html?from=nav">
+      Demander une estimation <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
+    </a>
+    <div class="langs" role="group" aria-label="Langue" translate="no"><a href="../index.html" hreflang="en" lang="en" title="English">EN</a><a href="../es/index.html" hreflang="es" lang="es" title="Español">ES</a><a href="index.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a><a href="../it/index.html" hreflang="it" lang="it" title="Italiano">IT</a></div>
+  </nav>
+  <div class="nav__right">
+    <a class="pill nav__cta" href="contact.html?from=nav">
+      Demander une estimation <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
+    </a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="navLinks">
+      <span>Menu</span><i aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="tint" aria-hidden="true"></div>
+  <section class="hero" data-nav="dark" aria-label="Cocoon">
+    <div class="hero__media" id="heroBack"></div>
+    <div class="hero__center">
+      <div class="hero__text">
+        <p class="hero__kicker rise d1">L’agence de performance pour locations de vacances</p>
+        <h1 class="hero__title rise d2">Avec nous, votre bien <em>rapporte plus.</em></h1>
+        <p class="hero__sub rise d3">Nous le gérons pour vous, et le hissons parmi les mieux notés de sa destination.</p>
+      </div>
+      <div class="hero__acts">
+        <a class="pill pill--main pill--lg rise d4" href="contact.html?from=home-hero">
+          Combien devrait rapporter mon bien ? <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero__veil"></div>
+    <div class="hero__foot">
+      <div class="hero__cap">
+        <p class="hero__where" id="heroWhere" aria-hidden="true"></p>
+        <p class="hero__home" id="heroHome" aria-hidden="true"><i class="hero__homeWhere"></i><b></b><span class="hero__homeFacts"></span><span class="hero__homeTop" hidden></span></p>
+      </div>
+      <button class="hero__pause" id="heroPause" type="button" aria-pressed="false" aria-label="Mettre le diaporama en pause"><i aria-hidden="true"></i></button>
+    </div>
+  </section>
+
+  <section class="proof" data-nav="dark" aria-label="Chiffres clés">
+    <div class="wrap"><div class="proof__pad">
+      <div class="proof__grid">
+        <div class="proof__cell">
+          
+          <b data-count="94" data-prefix="Jusqu’à " data-suffix="&nbsp;%">Jusqu’à 94 %</b>
+          <span class="smallcaps">Taux d’occupation de nos meilleurs biens · 12 derniers mois</span>
+          <a class="arrow-link" href="#outperform">Comment nous faisons mieux <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="proof__cell">
+          <b data-count="5" data-from="100" data-prefix="Top " data-suffix="&nbsp;%">Top 5 %</b>
+          <span class="smallcaps">Classement sur les principales plateformes</span>
+        </div>
+        <div class="proof__cell">
+          <b data-count="2000" data-sep="&nbsp;" data-suffix="+">2 000+</b>
+          <span class="smallcaps">Avis de voyageurs · Plusieurs profils Superhôte</span>
+        </div>
+        
+        <div class="proof__cell proof__cell--terra">
+          <b data-count="24" data-div="10" data-prefix="×">×2,4</b>
+          <span class="smallcaps">Revenus · face à la moyenne de la destination</span>
+          <a class="arrow-link" href="results.html#numbers">Comment nous le mesurons <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  
+  <section class="pressband pressband--top" data-nav="light" aria-label="Presse">
+    <div class="wrap">
+      <div class="pressband__in">
+        <p class="press__label smallcaps">Membre d’Apartur · Recommandé par</p>
+        <div class="press__names press__names--logos">
+          <img class="press__logo press__logo--natgeo" src="../../assets/images/Press/press-natgeo.svg" alt="National Geographic" width="208" height="40" loading="lazy" decoding="async">
+          <img class="press__logo press__logo--lonely" src="../../assets/images/Press/press-lonely.svg" alt="Lonely Planet" width="248" height="40" loading="lazy" decoding="async">
+          <img class="press__logo press__logo--elpais" src="../../assets/images/Press/press-elpais.svg" alt="El País" width="183" height="40" loading="lazy" decoding="async">
+          <img class="press__logo press__logo--times" src="../../assets/images/Press/press-times.webp" alt="The Times" width="335" height="40" loading="lazy" decoding="async">
+          <img class="press__logo press__logo--gq" src="../../assets/images/Press/press-gq.svg" alt="GQ" width="74" height="40" loading="lazy" decoding="async">
+          <img class="press__logo press__logo--routard" src="../../assets/images/Press/press-routard.webp" alt="Le Routard" width="120" height="40" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section class="outperform" id="outperform" data-nav="light" aria-labelledby="outTitle">
+    <div class="wrap section">
+      <div class="outperform__grid">
+        <div class="outperform__head" data-reveal>
+          <p class="eyebrow">Comment nous faisons mieux</p>
+          
+          <h2 class="display mag" id="outTitle">Meilleurs séjours. Meilleur classement. <em>Meilleurs revenus.</em></h2>
+        </div>
+        
+        <div class="outperform__body" data-reveal>
+          <p class="lede">Tout ne se résume pas à l’IA : <em>l’humain fait la différence.</em></p>
+          
+          <p class="outperform__sum">Chaque voyageur vit une expérience cinq étoiles : accueilli en personne, dans un bien préparé selon une liste de contrôle de plus de 100 points. Nous optimisons la présentation de chaque bien — décoration, photos, annonce. De meilleurs avis amènent un meilleur classement, et plus de valeur par réservation.</p>
+          <p class="outperform__cta"><a class="pill pill--line" href="services.html#sauce">La méthode Cocoon <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+        </div>
+      </div>
+      
+      <div class="outba" data-reveal>
+        <figure class="ba__pair">
+          <div class="ba__after">
+            <img src="../../assets/images/w/ba-terrace-after-1600.webp" alt="L’une de nos terrasses à Barcelone aujourd’hui : une table dressée sous un parasol crème, des coussins et des yuccas, face aux coupoles sculptées" width="1600" height="1067" loading="lazy" decoding="async">
+            <span class="ba__tag smallcaps">Après</span>
+          </div>
+          <div class="ba__before">
+            <img src="../../assets/images/w/ba-terrace-before-540.webp" alt="La même terrasse avant : une table nue et des chaises sombres" width="540" height="360" loading="lazy" decoding="async">
+            <span class="ba__tag smallcaps">Avant</span>
+          </div>
+        </figure>
+        <div class="outba__text">
+          <p class="eyebrow">Étude de cas Cocoon 01</p>
+          <p class="outba__title">Presque refusé. <em>Aujourd’hui dans le top 5 %.</em></p>
+          <p>Réservé à 93,7 % sur les douze derniers mois. Des revenus plus que doublés.</p>
+          <a class="arrow-link" href="results.html#terrace">Voir l’étude de cas <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <p class="outperform__line" data-reveal>Tout commence par <em>l’expérience du voyageur.</em></p>
+    </div>
+  </section>
+
+  <section class="cove" data-nav="dark" aria-label="De l’expérience du voyageur à la valeur">
+    <figure class="cove__photo"><img src="../../assets/images/w/band-salento-2560.webp" srcset="../../assets/images/w/band-salento-1600.webp 1600w, ../../assets/images/w/band-salento-2560.webp 2560w" sizes="100vw" alt="Des baigneurs réunis dans une crique turquoise, au pied de falaises de calcaire blanc, en Méditerranée" width="2560" height="1707" loading="lazy" decoding="async"></figure>
+    <figure class="paper cove__paper">
+      <div class="paper__in">
+        <img class="paper__img" src="../../assets/images/w/paper-plain-1600.webp" alt="" width="1600" height="997" loading="lazy" decoding="async">
+        
+        <ol class="paper__steps" aria-label="De l’expérience du voyageur à la valeur">
+          <li style="--x:12%;--y:47%">Expérience du voyageur</li>
+          <li style="--x:17.6%;--y:22%;--c:-50%">Avis cinq étoiles</li>
+          <li style="--x:43%;--y:15%;--c:-50%">Meilleur classement</li>
+          <li style="--x:82%;--y:5%;--c:-62%">Plus de valeur par réservation</li>
+        </ol>
+      </div>
+    </figure>
+  </section>
+
+  <section class="voices" id="voices" data-tint data-tint-after=".cove__photo" data-nav="light" aria-labelledby="voicesTitle">
+    <div class="wrap section">
+      <div class="voices__owner" data-reveal>
+        <p class="eyebrow" id="voicesTitle">Ce que disent les propriétaires</p>
+        <blockquote class="voices__quote">« Il rapporte désormais plus qu’avant — et nous n’avons à nous occuper de rien. »</blockquote>
+        <div class="voices__who">
+          <p><b>Javier Rocasalba</b><span class="smallcaps">Propriétaire · Gestion complète</span></p>
+        </div>
+      </div>
+      <div class="voices__us">
+        <div class="voices__usText" data-reveal>
+          <h2 class="display" id="statementTitle">Mettre un bien en location, tout le monde peut.<br><em>Le faire rapporter plus, année après année, non.</em></h2>
+          <p class="lede">Depuis 2006, nous ne faisons qu’une chose : rendre les locations de vacances performantes. Certains propriétaires sont à nos côtés depuis plus de 15 ans.</p>
+          <a class="pill pill--line" href="results.html">Voir nos résultats <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="founders">
+          <figure>
+            <div class="founders__img"><img src="../../assets/images/w/team-mathieu-760.webp" alt="Mathieu Quintart, fondateur et dirigeant de Cocoon" width="760" height="950" loading="lazy" decoding="async"></div>
+            <figcaption class="smallcaps"><b>Mathieu Quintart</b>Fondateur et dirigeant</figcaption>
+          </figure>
+          <figure>
+            <div class="founders__img"><img src="../../assets/images/w/team-sabrina-760.webp" alt="Sabrina Bedin, associée gérante de Cocoon" width="760" height="950" loading="lazy" decoding="async"></div>
+            <figcaption class="smallcaps"><b>Sabrina Bedin</b>Associée gérante</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="sheet ways" id="ways" data-nav="light" aria-labelledby="waysTitle">
+    <div class="wrap section">
+      <h2 class="ways__title" id="waysTitle" data-reveal>Quatre façons <em>de travailler avec nous.</em></h2>
+      <ul class="ways__list">
+        <li><a href="services.html#full"><span class="ways__rest"><span class="num">01</span><b>Gestion complète</b><i>Nous nous occupons de tout.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span><span class="ways__band" aria-hidden="true"><span class="num">01</span><b>Gestion complète</b><i>Nous nous occupons de tout.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span></a></li>
+        <li><a href="services.html#distribution"><span class="ways__rest"><span class="num">02</span><b>Distribution seule</b><i>Vous gardez les clés.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span><span class="ways__band" aria-hidden="true"><span class="num">02</span><b>Distribution seule</b><i>Vous gardez les clés.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span></a></li>
+        <li><a href="services.html#lease"><span class="ways__rest"><span class="num">03</span><b>Bail à loyer fixe</b><i>Un loyer, chaque mois.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span><span class="ways__band" aria-hidden="true"><span class="num">03</span><b>Bail à loyer fixe</b><i>Un loyer, chaque mois.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span></a></li>
+        <li><a href="services.html#monthly"><span class="ways__rest"><span class="num">04</span><b>Séjours au mois</b><i>Un mois ou plus.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span><span class="ways__band" aria-hidden="true"><span class="num">04</span><b>Séjours au mois</b><i>Un mois ou plus.</i><svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <section class="sheet bcnhome" id="barcelona-2028" data-nav="light" aria-labelledby="bcnTitle">
+    <div class="wrap">
+      <a class="bcnstrip" href="barcelona-2028.html">
+        <img src="../../assets/images/w/band-bcn-port-1200.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <span class="bcnstrip__text"><span class="eyebrow">Propriétaires à Barcelone</span><b id="bcnTitle">Si nos licences prennent fin en novembre&nbsp;2028, <em>faisons que chaque saison compte.</em></b></span>
+        <span class="bcnstrip__go smallcaps">Barcelone 2028 <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="owners owners--end" id="review" data-nav="light" aria-label="Analyse gratuite de votre annonce">
+    <div class="wrap section">
+      <div class="head--center" data-reveal>
+        <p class="eyebrow">Vous louez déjà votre bien ?</p>
+        <h2 class="display display--sm">Envoyez-nous votre annonce. <em>Notre avis vous est offert.</em></h2>
+      </div>
+      <form class="capture" action="contact.html" method="get" data-reveal>
+        <input type="hidden" name="from" value="home-review">
+        <input type="hidden" name="f" value="review">
+        <label><span class="smallcaps">Le lien de votre annonce ou votre adresse</span>
+          <input type="text" name="listing" placeholder="Votre lien Airbnb ou Booking.com, ou votre adresse" autocomplete="off">
+        </label>
+        <button class="pill pill--main" type="submit">
+          Analyse gratuite de votre annonce <svg viewBox="0 0 16 10" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  
+</main>
+
+<section class="pressband pressband--foot" data-nav="light" aria-label="Presse">
+  <div class="wrap">
+    <div class="pressband__in" data-reveal>
+      <p class="press__label smallcaps">Membre d’Apartur · Recommandé par</p>
+      <div class="press__names press__names--logos">
+        <img class="press__logo press__logo--natgeo" src="../../assets/images/Press/press-natgeo.svg" alt="National Geographic" width="208" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--lonely" src="../../assets/images/Press/press-lonely.svg" alt="Lonely Planet" width="248" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--elpais" src="../../assets/images/Press/press-elpais.svg" alt="El País" width="183" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--times" src="../../assets/images/Press/press-times.webp" alt="The Times" width="335" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--gq" src="../../assets/images/Press/press-gq.svg" alt="GQ" width="74" height="40" loading="lazy" decoding="async">
+        <img class="press__logo press__logo--routard" src="../../assets/images/Press/press-routard.webp" alt="Le Routard" width="120" height="40" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="foot" data-nav="dark">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__logo"><svg viewBox="0 0 1432 242" fill="currentColor" role="img" aria-label="cocoon"><use href="#cocoon"/></svg></div>
+        <p class="foot__note">L’agence de performance pour locations de vacances, en activité depuis 2006. Membre d’Apartur.</p>
+      </div>
+      <div>
+        <h4 class="smallcaps">Découvrir</h4>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="results.html">Résultats</a></li>
+          <li><a href="agency.html">Agence</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="smallcaps">Travailler avec nous</h4>
+        <ul>
+          <li><a href="contact.html?from=foot">Combien devrait rapporter mon bien ?</a></li>
+          <li><a href="services.html#full">Gestion complète</a></li>
+          <li><a href="services.html#distribution">Distribution seule</a></li>
+          <li><a href="services.html#lease">Bail à loyer fixe</a></li>
+          <li><a href="services.html#monthly">Séjours au mois</a></li>
+          <li class="foot__bcn"><a href="barcelona-2028.html">Barcelone 2028</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="smallcaps">Informations légales</h4>
+        <ul>
+          <li><a href="legal.html#notice">Mentions légales</a></li>
+          <li><a href="legal.html#privacy">Confidentialité</a></li>
+          <li><a href="legal.html#cookies">Cookies</a></li>
+          <li><button class="linklike" type="button" data-consent-open>Paramètres des cookies</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bar">
+      <span>© 2006 — 2026 Cocoon Holidays SL · CIF B64508005 · Pg. Madoz 6, 1-1 · 08002 Barcelona</span>
+      <span>cocoonplaces.com</span>
+      <div class="langs" role="group" aria-label="Langue" translate="no"><a href="../index.html" hreflang="en" lang="en" title="English">EN</a><a href="../es/index.html" hreflang="es" lang="es" title="Español">ES</a><a href="index.html" hreflang="fr" lang="fr" title="Français" aria-current="true">FR</a><a href="../it/index.html" hreflang="it" lang="it" title="Italiano">IT</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── le diaporama. Genere par tools/make-slides.py depuis le dossier
+//    assets/images/Slideshow/ : NE PAS editer a la main, relancer le script.
+/* SLIDES:BEGIN */
+const SLIDES = [{"n":"01","place":"barcelona","w":[1700,2560],"alt":"Barcelona","where":"Barcelona"},{"n":"02","place":"barcelona","w":[1700,2560],"alt":"A home we run in Barcelona","home":"Barcelona","desc":"Top-floor penthouse with private terrace","facts":"74 m² · 2 bedrooms · 4 guests","top":"Top 5% guest favourite"},{"n":"03","place":"rome","w":[1700,2560],"alt":"Roma","where":"Roma"},{"n":"04","place":"barcelona","w":[1700,2560],"alt":"A home we run in Barcelona","home":"Barcelona","desc":"Large Modernista apartment on the premium Rambla de Catalunya","facts":"155 m² · 3 bedrooms · 6 guests","top":"Top 5% guest favourite"},{"n":"05","place":"cannes","w":[1700,2560],"alt":"Cannes","where":"Cannes","veil":1},{"n":"06","place":"barcelona","w":[1700,2200],"alt":"A home we run in Barcelona","home":"Barcelona","desc":"Designer apartment by Plaça de Catalunya, Barcelona's main square","facts":"82 m² · 2 bedrooms · 4 guests","top":"Top 10% guest favourite"},{"n":"07","place":"sabaudia","w":[1700,2560],"alt":"Sabaudia","where":"Sabaudia"},{"n":"08","place":"barcelona","w":[1700,2560],"alt":"A home we run in Barcelona","home":"Barcelona","desc":"Large Modernista apartment on the premium Rambla de Catalunya","facts":"155 m² · 3 bedrooms · 6 guests","top":"Top 5% guest favourite"},{"n":"09","place":"puglia","w":[1700,2560],"alt":"Puglia","where":"Puglia","veil":1},{"n":"10","place":"barcelona","w":[1700,2560],"alt":"A home we run in Barcelona","home":"Barcelona","desc":"Modernista apartment in the trendy Sant Antoni area","facts":"48 m² · 1 bedroom · 4 guests · Guest favourite on Airbnb"}];
+/* SLIDES:END */
+
+const IMG = '../../assets/images/w/';
+
+// 08/12 (Mathieu : « pas toujours Barcelone ») : la vue de depart est une vue
+// de LIEU tiree au hasard a chaque visite. Rien n'est garde dans le navigateur
+// (la page legale promet un seul element stocke). ?hero=<n> fixe la vue : les
+// outils de mesure s'en servent.
+var PLACES = SLIDES.map(function (s, i) { return s.where ? i : -1; }).filter(function (i) { return i >= 0; });
+var heroQ = new URLSearchParams(location.search).get('hero'), forced = parseInt(heroQ, 10);
+// un navigateur pilote par un outil part de la vue 0 (mesures stables), sauf ?hero=random
+var START = (navigator.webdriver && heroQ !== 'random') || !PLACES.length ? 0 : PLACES[Math.floor(Math.random() * PLACES.length)];
+if (forced >= 0 && forced < SLIDES.length) START = forced;
+
+// la premiere vue se charge tout de suite ; les suivantes une par une, juste
+// avant d'etre montrees — sinon neuf photos en 2560 partent au chargement.
+document.getElementById('heroBack').innerHTML = SLIDES.map(function (s, i) {
+  var set = s.w.map(function (w) { return IMG + 'slide-' + s.n + '-' + w + '.webp ' + w + 'w'; }).join(', ');
+  var src = IMG + 'slide-' + s.n + '-1700.webp';
+  var load = i === START
+    ? 'srcset="' + set + '" src="' + src + '" fetchpriority="high"'
+    : 'data-srcset="' + set + '" data-src="' + src + '"';
+  return '<figure class="hero__slide' + (i === START ? ' is-active' : '') + '" data-place="' + s.place + '">' +
+    '<img ' + load + ' sizes="100vw" alt="' + s.alt + '" width="1700" height="956" decoding="async"></figure>';
+}).join('');
+
+// ── diaporama. En bas a gauche : le nom du lieu sous une photo de LIEU
+//    (« where » dans SLIDES), la carte du bien sous une photo de BIEN (« home »
+//    = sa destination, « desc » = sa description (v5), « facts » = m²,
+//    chambres, voyageurs, classement). L'une s'eteint quand l'autre s'allume.
+//    v5 : le zoom lent (is-zoom) est pose a l'image SUIVANTE, pour que la
+//    premiere vue zoome comme les autres ; une vue qui s'eteint ne dezoome pas
+//    pendant son fondu (la CSS la remet a l'echelle une fois invisible).
+var backs = [].slice.call(document.querySelectorAll('#heroBack .hero__slide'));
+var whereEl = document.getElementById('heroWhere');
+var homeEl = document.getElementById('heroHome');
+var homeTop = homeEl.querySelector('.hero__homeTop');
+var calm  = matchMedia('(prefers-reduced-motion: reduce)');
+var idx = START, timer = null;
+var PACE = 4500;        // 6 s etait trop lent (Mathieu, 02/11)
+
+function hydrate(i) {
+  var img = backs[i] && backs[i].querySelector('img[data-src]');
+  if (!img) return;
+  img.srcset = img.getAttribute('data-srcset');
+  img.src = img.getAttribute('data-src');
+  img.removeAttribute('data-srcset'); img.removeAttribute('data-src');
+}
+function show(i) {
+  if (!backs.length) return;
+  if (backs[idx]) backs[idx].classList.remove('is-active', 'is-zoom');
+  idx = (i + backs.length) % backs.length;
+  hydrate(idx);
+  var fig = backs[idx];
+  fig.classList.add('is-active');
+  requestAnimationFrame(function () { requestAnimationFrame(function () { if (fig.classList.contains('is-active')) fig.classList.add('is-zoom'); }); });
+  // la suivante charge pendant que celle-ci s'affiche — mais pas tout de suite :
+  // au premier affichage elle disputerait la bande passante a la premiere vue.
+  // 1,5 s laisse encore 3 s de marge avant qu'elle n'apparaisse.
+  var next = (idx + 1) % backs.length;
+  setTimeout(function () { hydrate(next); }, 1500);
+  // le texte ne change que pendant que l'element est eteint : lieux et biens
+  // alternent, la legende et la carte se relaient
+  var s = SLIDES[idx], where = s.where || '', home = s.home || '';
+  // « veil » : une photo claire derriere la legende ; son voile est plus soutenu (20/11)
+  if (where) { whereEl.textContent = where; whereEl.classList.toggle('is-strong', !!s.veil); }
+  if (home) {
+    // la destination, la description (ou, a defaut, la destination seule),
+    // les chiffres, puis le classement « Top » sur sa ligne (12/11, nuit ; la
+    // coupe essayee a cote a ete retiree : « pas style », Mathieu) ;
+    // « Guest favourite » reste dans les chiffres
+    homeEl.querySelector('i').textContent = s.desc ? home : '';
+    homeEl.querySelector('b').textContent = s.desc || home;
+    homeEl.querySelector('.hero__homeFacts').textContent = s.facts || '';
+    homeTop.textContent = s.top || '';
+    homeTop.hidden = !s.top;
+  }
+  whereEl.classList.toggle('is-on', !!where);
+  homeEl.classList.toggle('is-on', !!home);
+}
+// 12/11 — LE BLOCAGE SUR BARCELONE (Mathieu : « parfois il reste bloque ») :
+// le diaporama se mettait en pause au survol de la souris. Or la photo occupe
+// tout l'ecran : il suffisait de bouger la souris en arrivant pour qu'il reste
+// sur la premiere vue. La pause au survol est RETIREE. Restent : le bouton
+// pause (l'accessibilite en demande un des que quelque chose defile seul),
+// l'arret quand le hero sort de l'ecran, et l'arret dans un onglet cache.
+var heroEl = document.querySelector('.hero');
+var pauseBtn = document.getElementById('heroPause');
+var paused = false, heroSeen = true;
+function play() {
+  clearInterval(timer);
+  if (!calm.matches && !document.hidden && !paused && heroSeen)
+    timer = setInterval(function () { show(idx + 1); }, PACE);
+}
+if (pauseBtn) {
+  // en reduced-motion, rien ne defile : le bouton n'a pas de raison d'etre
+  if (calm.matches) pauseBtn.hidden = true;
+  pauseBtn.addEventListener('click', function () {
+    paused = !paused;
+    pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    pauseBtn.setAttribute('aria-label', paused ? 'Play the slideshow' : 'Pause the slideshow');
+    play();
+  });
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(function (es) { heroSeen = es[0].isIntersecting; play(); }).observe(heroEl);
+}
+document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(timer); else play(); });
+show(START); play();
+</script>
+<script>window.COCOON_L10N = {"Play": "Lecture", "Please fill in your name and a valid email.": "Merci d’indiquer votre nom et une adresse e-mail valide.", "Please add your phone number so that we can call you back.": "Merci d’ajouter votre numéro de téléphone pour que nous puissions vous rappeler.", "Please tick the box so that we can use your details.": "Merci de cocher la case pour que nous puissions utiliser vos informations.", "Something went wrong. Please write to us at {to} or on WhatsApp.": "Une erreur s’est produite. Merci de nous écrire à {to} ou sur WhatsApp.", "We answer every owner personally.": "Nous répondons personnellement à chaque propriétaire.", "Your free estimate follows within three days.": "Vous recevrez votre estimation gratuite sous trois jours.", "Our estimate within three days — free.": "Notre estimation sous trois jours — gratuite.", "Write to us.": "Écrivez-nous.", "What should your home earn?": "Combien devrait rapporter votre bien ?", "Free listing review.": "Analyse gratuite de votre annonce.", "Our feedback within three days — free.": "Notre avis sous trois jours — gratuit.", "Fixed-rent lease.": "Bail à loyer fixe.", "Ask for an offer — no commitment.": "Demandez une offre — sans engagement.", "Full service": "Gestion complète", "Distribution only": "Distribution seule", "Monthly stays": "Séjours au mois", "Barcelona — until 2028, and after": "Barcelone — jusqu’en 2028, et après", "We’d like to measure how this site is used, to improve it. Analytics cookies are only set if you accept.": "Nous aimerions mesurer l’usage de ce site pour l’améliorer. Les cookies de mesure ne sont déposés que si vous acceptez.", "Learn more": "En savoir plus", "Decline": "Refuser", "Accept": "Accepter"};</script>
+<script src="../site.js?v=1812a" defer></script>
+<script src="../consent.js" defer></script>
+<div class="preview-tag" aria-hidden="true">Preview — not public yet</div><style>.preview-tag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483000;padding:5px 12px;border-radius:999px;background:rgb(15 14 12 / .78);color:#F7F4EE;font:600 11px/1 "Outfit",sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}</style>
+</body>
+</html>
