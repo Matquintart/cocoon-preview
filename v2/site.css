@@ -1397,6 +1397,8 @@ html:not([lang="en"]) .ways__list b{padding-right:2rem}
   .proof__cell,.proof__cell:first-child,.proof__cell:last-child{padding:0}
   .proof__cell b{font-size:2rem}
   .proof__cell + .proof__cell{border-left:0}
+  
+  html:not([lang="en"]) .proof__cell b{white-space:normal; font-size:1.75rem}
   .proof__cell--terra{margin:calc(var(--s2) * -1); padding:var(--s2) !important}
   .proof__foot{margin-top:var(--s3)}
   .pressband__in{gap:var(--s2); padding:var(--s3) 0}
@@ -1410,6 +1412,10 @@ html:not([lang="en"]) .ways__list b{padding-right:2rem}
   .cove__photo{height:15rem}
   .cove__paper{position:relative; left:auto; bottom:auto; width:auto; margin:-4.5rem var(--gutter) 0}
   .paper__steps li{font-size:clamp(.8125rem,3.5vw,1rem)}
+  
+  .paper__steps li:last-child{left:auto; right:3%; transform:none}
+  html:not([lang="en"]) .paper__steps li{font-size:.8125rem}
+  html:not([lang="en"]) .paper__steps li:nth-child(2){left:3%; transform:none}
   .voices .section{gap:var(--s5)}
   .voices__quote{font-size:clamp(1.9rem,8.2vw,2.5rem)}
   .voices__usText .display{font-size:var(--fs-display)}
